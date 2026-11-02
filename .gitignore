@@ -46,3 +46,5 @@ next-env.d.ts
 # disposable temp files created during wiki ops / debugging
 __tmp_*.*
 _tmp_*.*
+# graphify knowledge graph output (local, rebuilt on demand)
+graphify-out/

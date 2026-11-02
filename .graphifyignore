@@ -1,0 +1,19 @@
+# graphify exclusions for ZenCloudMedia (gitignore syntax; .gitignore is also honored)
+
+# Agent working memory and candidates (generated state)
+.agent/memory/
+
+# Duplicated skill copies for other agent hosts
+.agents/skills/
+.gemini/skills/
+
+# Brainstorm scratch
+.superpowers/brainstorm/
+
+# Animation frames, generated media
+public/*-frames/
+media/images/
+public/reels/
+
+# Temp files
+_tmp_*
