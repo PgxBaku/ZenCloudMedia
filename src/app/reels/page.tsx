@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import InteractiveConceptArt from "@/app/components/InteractiveConceptArt";
+import Pipeline3DStack from "@/app/components/Pipeline3DStack";
 import PublicPageShell from "@/app/components/PublicPageShell";
+import ScrollReveal from "@/app/components/ScrollReveal";
 
 const series = [
   {
@@ -38,22 +41,68 @@ export default function ReelsPage() {
       title="A public home for the recurring ZenCloudMedia reel series."
       intro="This archive explains what each series covers and how the short-form videos are produced. Platform feeds hold the clips; this site holds the context."
     >
+      {/* Interactive Reels Archive Concept Art Banner */}
+      <InteractiveConceptArt
+        src="/images/concept-reels-archive.jpg"
+        alt="Human silhouettes walking toward a luminous dawn horizon framed by four monumental tall 9:16 glass portals representing World News, Oil Price Pulse, Science and Space, and AI and Technology"
+        captionLeft="Four Portals Ahead · World · Energy · Science · AI"
+        captionRight="9:16 · 1080×1920"
+        captionTone="amber"
+        hotspots={[
+          {
+            id: "reels-world",
+            label: "World News",
+            note: "Global events, conflict, and diplomacy explained with context.",
+            xPercent: 20,
+            yPercent: 48,
+            tone: "teal",
+          },
+          {
+            id: "reels-oil",
+            label: "Oil Price Pulse",
+            note: "Crude markets, shipping routes, and geopolitical energy pressure.",
+            xPercent: 40,
+            yPercent: 45,
+            tone: "amber",
+          },
+          {
+            id: "reels-space",
+            label: "Science & Space",
+            note: "Breakthroughs, astronomy, and discoveries built for motion.",
+            xPercent: 60,
+            yPercent: 45,
+            tone: "teal",
+          },
+          {
+            id: "reels-ai",
+            label: "AI & Tech",
+            note: "Automation, models, and evolving software workflows.",
+            xPercent: 80,
+            yPercent: 48,
+            tone: "amber",
+          },
+        ]}
+      />
+
       <section className="grid gap-4 md:grid-cols-2">
-        {series.map((item) => (
-          <article
-            key={item.title}
-            className="rounded-2xl border border-[#141414]/10 bg-white/55 p-5 dark:border-[#f0ece4]/10 dark:bg-white/5"
-          >
-            <h2 className="text-2xl font-semibold text-[#141414] dark:text-[#f0ece4]">
-              {item.title}
-            </h2>
-            <p className="mt-3">{item.focus}</p>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#236b5d] dark:text-[#4eb89f]">
-              {item.cadence}
-            </p>
-          </article>
+        {series.map((item, index) => (
+          <ScrollReveal key={item.title} delay={index * 0.08}>
+            <article className="h-full rounded-2xl border border-[#141414]/10 bg-white/55 p-5 dark:border-[#f0ece4]/10 dark:bg-white/5">
+              <h2 className="text-2xl font-semibold text-[#141414] dark:text-[#f0ece4]">
+                {item.title}
+              </h2>
+              <p className="mt-3">{item.focus}</p>
+              <p className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#236b5d] dark:text-[#4eb89f]">
+                {item.cadence}
+              </p>
+            </article>
+          </ScrollReveal>
         ))}
       </section>
+
+      <div className="-mx-5 sm:-mx-10 lg:-mx-14">
+        <Pipeline3DStack sectionId="pipeline" />
+      </div>
 
       <section>
         <h2 className="text-2xl font-semibold text-[#141414] dark:text-[#f0ece4]">

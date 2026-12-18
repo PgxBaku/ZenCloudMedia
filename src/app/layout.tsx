@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import SmoothScrollProvider from "./components/SmoothScrollProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -99,7 +100,7 @@ export default function RootLayout({
         </script>
       </head>
       <body className="min-h-full flex flex-col">
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <SpeedInsights />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-ST9XEYEMVS"

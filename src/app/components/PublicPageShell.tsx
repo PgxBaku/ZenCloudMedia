@@ -26,7 +26,7 @@ export default function PublicPageShell({
   return (
     <main className="min-h-screen bg-[#f3efe6] px-5 py-5 text-[#141414] dark:bg-[#111210] dark:text-[#f0ece4] sm:px-8 lg:px-10">
       <div className="hero-grid fixed inset-0" />
-      <div className="relative mx-auto w-full max-w-5xl overflow-hidden rounded-[28px] border border-[#141414]/10 bg-[#fbf7ef]/92 shadow-2xl shadow-[#24170b]/10 backdrop-blur dark:border-[#f0ece4]/10 dark:bg-[#1c1a16]/92 dark:shadow-black/30">
+      <div className="relative mx-auto w-full max-w-5xl overflow-x-clip rounded-[28px] border border-[#141414]/10 bg-[#fbf7ef] shadow-2xl shadow-[#24170b]/10 dark:border-[#f0ece4]/10 dark:bg-[#1c1a16] dark:shadow-black/30">
         <NavBar />
         <article className="px-5 py-12 sm:px-10 lg:px-14">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#236b5d] dark:text-[#4eb89f]">
@@ -56,9 +56,13 @@ export default function PublicPageShell({
               </span>
               <span className="font-semibold">ZenCloudMedia</span>
             </Link>
-            <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#5b534a] dark:text-[#b8b0a6]">
+            <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#5b534a] dark:text-[#b8b0a6]">
               {footerLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="hover:underline">
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex min-h-[32px] items-center py-1 hover:underline"
+                >
                   {link.label}
                 </Link>
               ))}

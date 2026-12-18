@@ -3,8 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Radio, Sparkles } from "lucide-react";
 import { FaFacebookF, FaTiktok, FaYoutube } from "react-icons/fa6";
+import Hero3DStage from "./components/Hero3DStage";
+import HeroLoopVideo from "./components/HeroLoopVideo";
 import NavBar from "./components/NavBar";
+import Pipeline3DStack from "./components/Pipeline3DStack";
 import ReelSection from "./components/ReelSection";
+import ScrollReveal from "./components/ScrollReveal";
 import { contactEmail } from "@/app/lib/constants";
 
 const socialLinks = [
@@ -62,142 +66,133 @@ const principles = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f3efe6] text-[#141414] dark:bg-[#111210] dark:text-[#f0ece4]">
-      <section className="relative min-h-screen px-5 py-5 sm:px-8 lg:px-10">
-        <div className="hero-grid absolute inset-0" />
-        <div className="relative mx-auto flex min-h-[calc(100vh-40px)] w-full max-w-7xl flex-col rounded-[28px] border border-[#141414]/10 bg-[#fbf7ef]/88 shadow-2xl shadow-[#24170b]/10 backdrop-blur dark:border-[#f0ece4]/10 dark:bg-[#1c1a16]/88 dark:shadow-black/30">
-          <NavBar />
-
-          <div className="grid flex-1 gap-8 p-5 sm:p-7 lg:grid-cols-[1.02fr_0.98fr] lg:items-stretch">
-            <div className="flex flex-col justify-between gap-12 py-0 lg:py-0">
-              <div>
-                <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#236b5d]/25 bg-[#e3f0ea] px-4 py-2 text-sm font-semibold uppercase tracking-[0.16em] text-[#236b5d] dark:border-[#4eb89f]/25 dark:bg-[#162420] dark:text-[#4eb89f]">
-                  <Sparkles className="size-4" aria-hidden="true" />
-                  Short-form news reels
-                </p>
-                <h1
-                  aria-label="Fast stories, clear reels, receipts included."
-                  className="hero-rotator max-w-4xl pl-7 pr-4 text-4xl font-medium italic leading-tight tracking-tight sm:pl-10 sm:text-6xl lg:text-7xl"
-                >
-                  {heroPhrases.map((phrase, index) => (
-                    <span
-                      key={phrase}
-                      aria-hidden="true"
-                      className="hero-phrase"
-                      style={{ animationDelay: `${index * 3}s` }}
-                    >
-                      {phrase}
-                    </span>
-                  ))}
-                </h1>
-                <p className="mt-7 max-w-2xl text-lg leading-8 text-[#5b534a] dark:text-[#9e968c] sm:text-xl">
-                  ZenCloudMedia is my publishing studio for AI-assisted news
-                  reels, market explainers, science updates, and motion-lab
-                  experiments built from a Remotion video pipeline.
-                </p>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-3" id="socials">
-                {socialLinks.map(({ name, label, href, Icon, accent }) => (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#141414]/10 bg-white/72 p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#141414]/25 hover:bg-white dark:border-[#f0ece4]/10 dark:bg-[#2a2622] dark:hover:border-[#f0ece4]/25 dark:hover:bg-[#322e2a]"
-                  >
-                    <span
-                      className={`grid size-11 place-items-center rounded-full text-white ${accent}`}
-                    >
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <span>
-                      <span className="flex items-center justify-between text-base font-semibold">
-                        {name}
-                        <ArrowUpRight
-                          className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <span className="mt-1 block text-sm leading-5 text-[#685f55] dark:text-[#9e968c]">
-                        {label}
-                      </span>
-                    </span>
-                  </a>
-                ))}
-              </div>
-
-              <a
-                href={`mailto:${contactEmail}`}
-                className="group flex w-fit items-center gap-3 rounded-full border border-[#141414]/10 bg-[#141414] px-5 py-3 text-sm font-semibold text-[#f3efe6] transition hover:bg-[#2f3f3a] dark:border-[#f0ece4]/10 dark:bg-[#f0ece4] dark:text-[#141414] dark:hover:bg-[#d9d5cc]"
+    <main className="relative min-h-screen overflow-x-clip bg-[#f3efe6] text-[#141414] dark:bg-[#111210] dark:text-[#f0ece4]">
+      <Hero3DStage
+        navSlot={<NavBar key="nav-slot" />}
+        heroLeftSlot={
+          <div key="hero-left-slot" className="flex flex-col justify-between gap-10">
+            <div>
+              <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#236b5d]/25 bg-[#e3f0ea] px-4 py-2 text-sm font-semibold uppercase tracking-[0.16em] text-[#236b5d] dark:border-[#4eb89f]/25 dark:bg-[#162420] dark:text-[#4eb89f]">
+                <Sparkles className="size-4" aria-hidden="true" />
+                Short-form news reels
+              </p>
+              <h1
+                aria-label="Fast stories, clear reels, receipts included."
+                className="hero-rotator max-w-4xl pl-7 pr-4 text-4xl font-medium italic leading-tight tracking-tight sm:pl-10 sm:text-6xl lg:text-7xl"
               >
-                Contact: {contactEmail}
-                <ArrowUpRight
-                  className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </a>
+                {heroPhrases.map((phrase, index) => (
+                  <span
+                    key={phrase}
+                    aria-hidden="true"
+                    className="hero-phrase"
+                    style={{ animationDelay: `${index * 3}s` }}
+                  >
+                    {phrase}
+                  </span>
+                ))}
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#5b534a] dark:text-[#9e968c] sm:text-xl">
+                ZenCloudMedia is my publishing studio for AI-assisted news
+                reels, market explainers, science updates, and motion-lab
+                experiments built from an LLM-researched Remotion 9:16 video
+                pipeline.
+              </p>
             </div>
 
-            <div
-              id="reels"
-              className="relative min-h-[620px] overflow-hidden rounded-[26px] bg-[#131817] p-5 text-white dark:bg-[#0d1210]"
+            <div className="grid gap-3 sm:grid-cols-3" id="socials">
+              {socialLinks.map(({ name, label, href, Icon, accent }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#141414]/10 bg-white/72 p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#141414]/25 hover:bg-white dark:border-[#f0ece4]/10 dark:bg-[#2a2622] dark:hover:border-[#f0ece4]/25 dark:hover:bg-[#322e2a]"
+                >
+                  <span
+                    className={`grid size-11 place-items-center rounded-full text-white ${accent}`}
+                  >
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="flex items-center justify-between text-base font-semibold">
+                      {name}
+                      <ArrowUpRight
+                        className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="mt-1 block text-sm leading-5 text-[#685f55] dark:text-[#9e968c]">
+                      {label}
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={`mailto:${contactEmail}`}
+              className="group flex w-fit items-center gap-3 rounded-full border border-[#141414]/10 bg-[#141414] px-5 py-3 text-sm font-semibold text-[#f3efe6] transition hover:bg-[#2f3f3a] dark:border-[#f0ece4]/10 dark:bg-[#f0ece4] dark:text-[#141414] dark:hover:bg-[#d9d5cc]"
             >
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                poster="/reels/world-conflict-smoke.jpg"
+              Contact: {contactEmail}
+              <ArrowUpRight
+                className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
-                className="absolute inset-0 size-full object-cover opacity-40 motion-reduce:hidden"
-              >
-                <source src="/reels/hero-loop.mp4" type="video/mp4" />
-              </video>
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(246,188,83,0.35),transparent_24%),radial-gradient(circle_at_82%_16%,rgba(65,151,133,0.4),transparent_25%),linear-gradient(145deg,rgba(19,24,23,0.88)_0%,rgba(32,51,47,0.82)_45%,rgba(228,208,173,0.45)_100%)]" />
-              <div className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:30px_30px]" />
-              <Suspense
-                fallback={
-                  <div className="relative flex h-full min-h-[580px] flex-col justify-between">
-                    <div className="flex items-center justify-between text-sm text-white/70">
-                      <span>Vertical reel system</span>
-                      <span>9:16 / sourced / captioned</span>
-                    </div>
-                    <div className="flex-1 flex items-center justify-center">
-                      <div className="flex gap-2">
-                        {[0, 1, 2].map((i) => (
-                          <div
-                            key={i}
-                            className="w-28 h-40 rounded-xl bg-white/10 animate-pulse"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <div className="grid gap-4 rounded-3xl border border-white/20 bg-black/28 p-5 backdrop-blur-md sm:grid-cols-[auto_1fr]">
-                      <span className="grid size-14 place-items-center rounded-full bg-[#f6bc53] text-[#141414]" />
-                      <div>
-                        <p className="text-2xl font-semibold leading-tight">
-                          A living archive for the reels I publish across the web.
-                        </p>
-                        <p className="mt-3 text-sm leading-6 text-white/68">
-                          Newsroom energy, creator speed, and software-driven
-                          consistency in one public home.
-                        </p>
-                      </div>
+              />
+            </a>
+          </div>
+        }
+        reelSlot={
+          <div
+            key="reel-slot"
+            id="reels"
+            className="relative h-full min-h-[620px] overflow-hidden rounded-[26px] bg-[#131817] p-5 text-white shadow-2xl shadow-black/30 dark:bg-[#0d1210]"
+          >
+            <HeroLoopVideo />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(246,188,83,0.35),transparent_24%),radial-gradient(circle_at_82%_16%,rgba(65,151,133,0.4),transparent_25%),linear-gradient(145deg,rgba(19,24,23,0.88)_0%,rgba(32,51,47,0.82)_45%,rgba(228,208,173,0.45)_100%)]" />
+            <div className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:30px_30px]" />
+            <Suspense
+              fallback={
+                <div className="relative flex h-full min-h-[580px] flex-col justify-between">
+                  <div className="flex items-center justify-between text-sm text-white/70">
+                    <span>Vertical reel system</span>
+                    <span>9:16 / sourced / captioned</span>
+                  </div>
+                  <div className="flex flex-1 items-center justify-center">
+                    <div className="flex gap-2">
+                      {[0, 1, 2].map((i) => (
+                        <div
+                          key={i}
+                          className="h-40 w-28 animate-pulse rounded-xl bg-white/10"
+                        />
+                      ))}
                     </div>
                   </div>
-                }
-              >
-                <ReelSection />
-              </Suspense>
-            </div>
+                  <div className="grid gap-4 rounded-3xl border border-white/20 bg-black/28 p-5 backdrop-blur-md sm:grid-cols-[auto_1fr]">
+                    <span className="grid size-14 place-items-center rounded-full bg-[#f6bc53] text-[#141414]" />
+                    <div>
+                      <p className="text-2xl font-semibold leading-tight">
+                        A living archive for the reels I publish across the web.
+                      </p>
+                      <p className="mt-3 text-sm leading-6 text-white/68">
+                        Newsroom energy, creator speed, and software-driven
+                        consistency in one public home.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              }
+            >
+              <ReelSection />
+            </Suspense>
           </div>
-        </div>
-      </section>
+        }
+      />
+
+      <Pipeline3DStack sectionId="pipeline" />
 
       <section id="about" className="px-5 py-16 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
+          <ScrollReveal className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
             <div>
               <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-[#236b5d] dark:text-[#4eb89f]">
                 <Radio className="size-4" aria-hidden="true" />
@@ -212,19 +207,18 @@ export default function Home() {
               that respect the viewer: direct framing, readable visuals, source
               awareness, and a repeatable motion identity across every channel.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {principles.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-3xl border border-[#141414]/10 bg-[#fffaf1] p-6 shadow-sm dark:border-[#f0ece4]/10 dark:bg-[#191612]"
-              >
-                <h3 className="text-2xl font-semibold">{item.title}</h3>
-                <p className="mt-4 text-base leading-7 text-[#62594f] dark:text-[#9e968c]">
-                  {item.body}
-                </p>
-              </article>
+            {principles.map((item, index) => (
+              <ScrollReveal key={item.title} delay={index * 0.08}>
+                <article className="h-full rounded-3xl border border-[#141414]/10 bg-[#fffaf1] p-6 shadow-sm dark:border-[#f0ece4]/10 dark:bg-[#191612]">
+                  <h3 className="text-2xl font-semibold">{item.title}</h3>
+                  <p className="mt-4 text-base leading-7 text-[#62594f] dark:text-[#9e968c]">
+                    {item.body}
+                  </p>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -278,7 +272,7 @@ export default function Home() {
               </p>
               <a
                 href={`mailto:${contactEmail}`}
-                className="text-sm font-medium text-[#141414] transition hover:text-[#236b5d] dark:text-[#f0ece4] dark:hover:text-[#4eb89f]"
+                className="inline-flex min-h-[32px] items-center py-1 text-sm font-medium text-[#141414] transition hover:text-[#236b5d] dark:text-[#f0ece4] dark:hover:text-[#4eb89f]"
               >
                 {contactEmail}
               </a>
@@ -288,20 +282,20 @@ export default function Home() {
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#5b534a] dark:text-[#9e968c]">
                 Site
               </p>
-              <div className="grid gap-2 text-sm text-[#5b534a] dark:text-[#9e968c]">
-                <Link href="/about" className="hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
+              <div className="grid gap-0.5 text-sm text-[#5b534a] dark:text-[#9e968c]">
+                <Link href="/about" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
                   About
                 </Link>
-                <Link href="/reels" className="hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
+                <Link href="/reels" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
                   Reels archive
                 </Link>
-                <Link href="/editorial-policy" className="hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
+                <Link href="/editorial-policy" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
                   Editorial policy
                 </Link>
-                <Link href="/privacy" className="hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
+                <Link href="/privacy" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
                   Privacy
                 </Link>
-                <Link href="/terms" className="hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
+                <Link href="/terms" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
                   Terms
                 </Link>
               </div>
