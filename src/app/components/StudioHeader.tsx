@@ -141,7 +141,19 @@ export default function StudioHeader() {
     <>
       <header className="fixed inset-x-4 top-4 z-40 mx-auto max-w-7xl rounded-2xl border border-[var(--border)] bg-[var(--surface)]/88 shadow-xl shadow-black/10 backdrop-blur-xl">
         <div className="flex h-14 items-center justify-between px-4 sm:px-5">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link
+            href="/"
+            onClick={(e) => {
+              setHash("");
+              setHoveredHref(null);
+              if (pathname === "/") {
+                e.preventDefault();
+                window.history.replaceState(null, "", "/");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className="flex items-center gap-2.5"
+          >
             <span className="grid size-8 place-items-center overflow-hidden rounded-full border border-[var(--border)] bg-[#111210]">
               <Image
                 src="/zencloudmedia-logo.png"
@@ -220,6 +232,8 @@ export default function StudioHeader() {
                           target.scrollIntoView({ behavior: "smooth", block: "start" });
                         }
                       }
+                    } else {
+                      setHash("");
                     }
                   }}
                   className={`relative z-10 inline-flex min-h-[32px] items-center rounded-lg px-3 text-sm font-medium transition-colors ${
