@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { AudioLines, Bot, Film, ShieldCheck } from "lucide-react";
 import { useIsDesktopMotionEligible } from "@/app/lib/useMotionEligibility";
 
@@ -59,22 +58,45 @@ export default function ScrollChapterStage() {
   const [chapterIdx, setChapterIdx] = useState(0);
   const [pct, setPct] = useState(0);
 
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ["start start", "end end"],
-  });
+  // Deterministic element-relative scroll tracking (immune to SSR ref-swap bugs)
+  useEffect(() => {
+    if (!isDesktopInteractive) return;
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    // Finish at 100% by 85% of the track so the final phase holds visibly before releasing
-    const clamped = Math.max(0, Math.min(1, latest / 0.85));
-    const nextPct = Math.round(clamped * 100);
-    const nextIdx = Math.min(
-      CHAPTERS.length - 1,
-      Math.floor(clamped * CHAPTERS.length * 0.999),
-    );
-    setPct((prev) => (prev === nextPct ? prev : nextPct));
-    setChapterIdx((prev) => (prev === nextIdx ? prev : nextIdx));
-  });
+    let rafId = 0;
+    const sync = () => {
+      const el = wrapperRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+      const passed = Math.min(scrollable, Math.max(0, -rect.top));
+      // Hit 100% by 88% of the track so Phase 04 holds visibly before releasing
+      const ratio = Math.max(0, Math.min(1, passed / (scrollable * 0.88)));
+      const nextPct = Math.round(ratio * 100);
+      const nextIdx = Math.min(
+        CHAPTERS.length - 1,
+        Math.floor(ratio * CHAPTERS.length * 0.999),
+      );
+      setPct((prev) => (prev === nextPct ? prev : nextPct));
+      setChapterIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        sync();
+      });
+    };
+
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isDesktopInteractive]);
 
   const active = CHAPTERS[chapterIdx] ?? CHAPTERS[0];
   const frameNumber = Math.round((pct / 100) * 1350);
@@ -135,7 +157,7 @@ export default function ScrollChapterStage() {
     <section
       id="story"
       ref={wrapperRef}
-      className="relative h-[340vh] scroll-mt-20 bg-[#0c0d0b]"
+      className="relative h-[260vh] scroll-mt-20 bg-[#0c0d0b]"
     >
       <div className="sticky top-16 flex h-[calc(100vh-4rem)] items-center overflow-hidden border-y border-[#f3efe6]/10">
         {/* Crossfading chapter backdrop */}
@@ -158,10 +180,10 @@ export default function ScrollChapterStage() {
         ))}
 
         {/* Scrub progress hairline */}
-        <motion.div
+        <div
           aria-hidden="true"
-          style={{ scaleX: scrollYProgress, transformOrigin: "0% 50%" }}
-          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#4eb89f] to-[#f6bc53]"
+          style={{ width: `${pct}%` }}
+          className="absolute left-0 top-0 h-[3px] bg-gradient-to-r from-[#4eb89f] to-[#f6bc53] transition-[width] duration-150"
         />
 
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
