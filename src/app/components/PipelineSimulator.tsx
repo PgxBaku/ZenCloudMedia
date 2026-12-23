@@ -92,7 +92,7 @@ export default function PipelineSimulator() {
       : "text-[var(--ink)] border-[var(--border)] bg-[var(--surface-alt)]";
 
   return (
-    <section id="simulator" className="px-5 py-20 sm:px-8">
+    <section id="simulator" className="scroll-mt-24 px-5 py-20 sm:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>

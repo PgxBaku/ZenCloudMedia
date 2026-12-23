@@ -208,9 +208,18 @@ export default function StudioHeader() {
                   onMouseEnter={() => setHoveredHref(l.href)}
                   onFocus={() => setHoveredHref(l.href)}
                   onBlur={() => setHoveredHref(null)}
-                  onClick={() => {
+                  onClick={(e) => {
                     if (l.href.startsWith("/#")) {
-                      setHash(l.href.slice(1));
+                      const id = l.href.slice(2);
+                      setHash(`#${id}`);
+                      if (pathname === "/") {
+                        e.preventDefault();
+                        const target = document.getElementById(id);
+                        if (target) {
+                          window.history.replaceState(null, "", `#${id}`);
+                          target.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                      }
                     }
                   }}
                   className={`relative z-10 inline-flex min-h-[32px] items-center rounded-lg px-3 text-sm font-medium transition-colors ${

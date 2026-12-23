@@ -146,13 +146,13 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="mt-7">
-                <Link
-                  href="/#simulator"
+                <a
+                  href="#simulator"
                   className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--teal)]"
                 >
                   Explore the 8 stages
                   <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                </a>
               </div>
             </article>
 

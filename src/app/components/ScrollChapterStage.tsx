@@ -134,7 +134,7 @@ export default function ScrollChapterStage() {
     <section
       id="story"
       ref={wrapperRef}
-      className="relative h-[300vh] bg-[#0c0d0b]"
+      className="relative h-[300vh] scroll-mt-20 bg-[#0c0d0b]"
     >
       <div className="sticky top-16 flex h-[calc(100vh-4rem)] items-center overflow-hidden border-y border-[#f3efe6]/10">
         {/* Crossfading chapter backdrop */}
