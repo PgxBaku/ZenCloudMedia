@@ -4,7 +4,6 @@ import {
   JetBrains_Mono,
   Plus_Jakarta_Sans,
 } from "next/font/google";
-import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import CookieNotice from "./components/CookieNotice";
 import StudioHeader from "./components/StudioHeader";
@@ -134,17 +133,6 @@ export default function RootLayout({
           <CookieNotice />
         </ThemeProvider>
         <SpeedInsights />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-ST9XEYEMVS"
-          strategy="afterInteractive"
-        />
-        <Script src="/ga4-init.js" strategy="afterInteractive" />
-        <Script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID ?? "ca-pub-3651454000211352"}`}
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );

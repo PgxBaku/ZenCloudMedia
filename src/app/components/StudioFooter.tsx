@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaFacebookF, FaTiktok, FaYoutube } from "react-icons/fa6";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 export default function StudioFooter() {
   return (
@@ -53,6 +54,7 @@ export default function StudioFooter() {
             <Link href="/terms" className="inline-flex min-h-[36px] items-center text-[var(--muted)] hover:text-[var(--ink)]">
               Terms
             </Link>
+            <CookieSettingsButton />
           </div>
 
           <div className="flex flex-col gap-2">
