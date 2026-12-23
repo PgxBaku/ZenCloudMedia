@@ -1,0 +1,40 @@
+# ZenCloudMedia — Full Reference for AI Assistants & Crawlers
+
+> Independent short-form news and explainer studio producing vertical (9:16, target 1080×1920) videos across World News, Energy, Science & Space, AI & Tech, and Gaming.
+
+## How ZenCloudMedia Produces Videos
+
+ZenCloudMedia separates creative drafting from repeatable video assembly, with editors reviewing the story before publication:
+
+1. **LLM Synthesis**: Distills selected reporting into tight ~45-second draft briefs, hooks, beat sheets, and visual direction prompts.
+2. **Deterministic Code**: Assembles target 1080×1920 vertical layouts, word-level caption timing and safe zones, target -16 LUFS narration loudness, and pre-render / post-render checks.
+3. **Human Accountability**: Checks source trails, reviews tone and visual accuracy, approves every final cut, and handles corrections openly.
+
+## Site Map & Route Descriptions
+
+- **/** (Home): Featured videos, channel links, and how the studio makes a reel.
+- **/reels**: Featured videos and channels on YouTube, TikTok, and Facebook.
+- **/dashboard**: Sample production dashboard (sample data only; nothing here changes production or publishes a video), covering 7 views:
+  - **Queue**: Sample production queues with different tasks by series.
+  - **Schedule**: Sample recurring series slots with active/paused toggles and auto-pause window (`1d`, `2d`, `3d`).
+  - **Live View**: Simulated render preview with elapsed clock, target loudness readout (`-16 LUFS`), and sample caption placement.
+  - **Logs**: Sample activity stream with level filters and search.
+  - **History**: Sample outcomes and build times across past runs.
+  - **Error Rules**: Rule matching previews suggested responses without running them.
+  - **File Editor**: Memory-only demo editor for episode details, script, captions, and visual prompts.
+- **/about**: Format, channels, four production phases, and editorial review.
+- **/editorial**: How we verify sources, use AI responsibly, review six checks before publication, and correct mistakes.
+
+## Editorial & Corrections Policy
+
+- Primary reporting, official releases, and public documents anchor factual beats.
+- Outrage bait, unverified rumors, and unreviewed raw AI outputs are prohibited.
+- Verified factual errors are clarified, re-rendered, or removed promptly; confirmed errors improve future checks.
+- Report corrections: `zen1cloud1@gmail.com`
+
+## Official Profiles
+
+- Website: https://www.zencloudweb.com
+- YouTube Shorts: https://www.youtube.com/@ZenCloud1Media/shorts
+- TikTok: https://www.tiktok.com/@baku_retsu
+- Facebook Reels: https://www.facebook.com/61573241866709

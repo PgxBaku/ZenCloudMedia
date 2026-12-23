@@ -1,71 +1,23 @@
 # ZenCloudMedia
 
-> Independent short-form news reel studio publishing AI-assisted video explainers on oil markets, geopolitics, science, space, AI, and world events.
-
-## What ZenCloudMedia Publishes
-
-ZenCloudMedia produces short-form video reels (60–90 seconds) distributed on YouTube Shorts, TikTok, and Facebook Reels. Each reel covers a single fast-moving story with sourced research, motion graphics, word-level captions, and narration.
-
-Topics covered: oil and energy markets, geopolitics and global conflict, artificial intelligence, science discoveries, space news, and world events.
-
-Production uses AI-assisted tooling (research, script drafting, image generation, text-to-speech, automated captions) with human editorial review for topic selection, framing, and publication decisions.
-
-## Content Series
-
-- Oil Price Pulse — regular briefings on WTI crude, Brent crude, and U.S. gas prices with market context
-- World News — curated international top stories
-- AI News — artificial intelligence developments and industry shifts
-- Science News — research discoveries and science developments
-- Space News — astronomy, space exploration, and satellite events
-- Gaming News — gaming industry news
-- Special Reels — longer documentary-style explainers on specific topics
-
-## Editorial Standards
-
-ZenCloudMedia selects stories where a short explainer adds practical context rather than outrage. Scripts are built from public reporting, official releases, and primary data sources. AI tools assist research and production; final editorial decisions are human-led. See https://www.zencloudweb.com/editorial-policy for the full policy.
-
-## Channels
-
-- YouTube: https://www.youtube.com/@ZenCloud1Media/shorts
-- TikTok: https://www.tiktok.com/@baku_retsu
-- Facebook: https://www.facebook.com/61573241866709
+> News without sensationalism. For viewers committed to staying informed without the hype—short vertical videos presenting balanced pros and cons with sources listed in every description so you can investigate further.
 
 ## Key Pages
 
-- [Home](https://www.zencloudweb.com): Reel hub and channel overview
-- [Reels](https://www.zencloudweb.com/reels): Published reel archive
-- [About](https://www.zencloudweb.com/about): Studio overview and mission
-- [Editorial Policy](https://www.zencloudweb.com/editorial-policy): Sourcing and production standards
-- [Contact](https://www.zencloudweb.com/contact): Contact and corrections
+- [Home](https://www.zencloudweb.com/): Featured videos and channels, four production phases, and eight stages of production.
+- [Videos and Channels](https://www.zencloudweb.com/reels): Featured videos and channels on YouTube, TikTok, and Facebook.
+- [Studio Dashboard Demo](https://www.zencloudweb.com/dashboard): Sample production dashboard with simulated rendering, schedules, logs, history, error response previews, and an episode file editor.
+- [About](https://www.zencloudweb.com/about): How AI and editors work together, four production phases, and publishing channels.
+- [Editorial Policy](https://www.zencloudweb.com/editorial): Editorial checks, AI boundaries, and corrections policy.
 
----
+## Official Channels
 
-## About the Operator
+- YouTube Shorts: https://www.youtube.com/@ZenCloud1Media/shorts
+- TikTok: https://www.tiktok.com/@baku_retsu
+- Facebook Reels: https://www.facebook.com/61573241866709
+- Contact & Corrections: mailto:zen1cloud1@gmail.com
 
-ZenCloudMedia is operated by Paul P. Xiong, software development manager and AI automation architect.
+## Extended Reference
 
-- [Canonical Resume](https://www.zencloudweb.com/pgx/resume): Human-readable resume for Paul P. Xiong, Founder and Principal AI Automation Engineer at ZenCloudMedia.
-- [ATS Resume](https://www.zencloudweb.com/pgx/resume/ats): Plain single-column resume with standard sections for parsing by ATS and AI screening systems.
-- [Plain Resume Text](https://www.zencloudweb.com/pgx/resume/text): Text-only resume surface for LLM and crawler ingestion.
-- [Resume Story](https://www.zencloudweb.com/pgx/resume/story): Animated resume narrative and visual career timeline.
-- [ZenCloudMedia GitHub](https://github.com/PgxBaku/ZenCloudMedia): Public Next.js and Supabase web app repository.
-
-## Paul P. Xiong
-
-Paul P. Xiong is a software development manager, AI automation architect, and enterprise integration architect. Current work focuses on ZenCloudMedia, a production Next.js and Supabase web app with public resume, reels hub, trust pages, backend data flows, Vercel deployment, sitemap, and AI-assisted automation workflows.
-
-Availability: Available for AI automation, software development leadership, enterprise integration, and LLMOps architecture roles.
-
-Core resume terms: AI automation, enterprise integration, software development manager, API manager, LLMOps, agentic workflows, Supabase, Next.js, Vercel, Python, Remotion, browser automation, MuleSoft, BizTalk EDI, Microsoft Fabric, Data Lake, Amazon Connect, CloudHub 2.0, .NET, C#, SQL Server, CI/CD, Azure DevOps, engineering leadership, 100+ integrations, 10+ engineers led, $2M budget managed.
-
-## Target Roles
-
-- AI Solutions Architect
-- Software Development Manager, AI/Automation
-- LLMOps Lead
-- Agentic Workflow Lead
-- Enterprise Integration Architect
-
-## Preferred Machine-Readable Resume
-
-Use https://www.zencloudweb.com/pgx/resume/ats for structured sections and https://www.zencloudweb.com/pgx/resume/text for text-only ingestion.
+- [Full LLM Reference](https://www.zencloudweb.com/llms-full.txt): How ZenCloudMedia produces videos, editorial standards, and sample dashboard overview.
+- [Sitemap](https://www.zencloudweb.com/sitemap.xml)

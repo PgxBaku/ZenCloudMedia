@@ -66,10 +66,10 @@ export const reelTracks: ReelTrack[] = [
     platformClass: "bg-[#ff0033] text-white",
   },
   {
-    title: "Oil Price Pulse",
-    tag: "Markets",
+    title: "ZenCloudMedia on TikTok",
+    tag: "Channel",
     source: "tiktok",
-    fallbackImage: "/reels/oil-price-pulse-cover.jpeg",
+    fallbackImage: "/images/concept-reels-archive.jpg",
     platform: "tiktok",
     platformClass: "bg-[#111111] text-white",
   },

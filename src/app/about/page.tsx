@@ -2,262 +2,352 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   Bot,
   CheckCircle2,
   Cpu,
-  Globe2,
   Layers,
-  Mail,
-  Rocket,
   ShieldCheck,
-  TrendingUp,
+  UserCheck,
+  Workflow,
 } from "lucide-react";
-import InteractiveConceptArt from "@/app/components/InteractiveConceptArt";
-import PublicPageShell from "@/app/components/PublicPageShell";
-import ScrollReveal from "@/app/components/ScrollReveal";
-import { contactEmail } from "@/app/lib/constants";
+import { FaFacebookF, FaTiktok, FaYoutube } from "react-icons/fa6";
+import EditorialProofStrip from "../components/EditorialProofStrip";
+import InteractiveArtwork from "../components/InteractiveArtwork";
+import StudioFooter from "../components/StudioFooter";
 
 export const metadata: Metadata = {
-  title: "About | ZenCloudMedia",
+  title: "About",
+  alternates: { canonical: "/about" },
   description:
-    "About ZenCloudMedia, an independent short-form news and explainers studio built around original research, Remotion, and AI-assisted production.",
+    "About ZenCloudMedia: independent short-form news reels combining editorial accountability, LLM synthesis, and deterministic Remotion video engineering.",
 };
 
-const studioPillars = [
-  { label: "Format", value: "9:16 Vertical", note: "1080×1920 built for the scroll" },
-  { label: "Engine", value: "Deterministic + LLM", note: "Remotion code + AI synthesis" },
-  { label: "Review", value: "Human-Led", note: "Owner owns every final cut" },
-  { label: "Home", value: "Permanent Archive", note: "Beyond algorithmic feeds" },
+const STUDIO_METRICS = [
+  { label: "Format Target", value: "9:16", note: "Typical vertical mobile canvas" },
+  { label: "Workflow", value: "08", note: "Stages from intake to review" },
+  { label: "Channels", value: "03", note: "Shorts · TikTok · Reels" },
+  { label: "Final Cut", value: "Human", note: "Editor-reviewed before publish" },
 ];
 
-const coverageAreas = [
+const PILLARS = [
   {
-    title: "World News",
-    body: "Fast-moving conflict, diplomacy, and policy stories distilled into readable context without assuming prior background.",
-    Icon: Globe2,
+    title: "LLM Synthesis",
+    accent: "text-[var(--teal)]",
+    iconBg: "bg-[var(--teal)]/12 text-[var(--teal)]",
+    Icon: Bot,
+    summary: "Speeds up drafting and creative ideation where language flexibility matters most.",
+    points: [
+      "Distills public reporting into tight 45-second briefs",
+      "Explores hook angles and structured beat sheets",
+      "Drafts scene-matched visual direction prompts",
+      "Flags duplicate storylines across daily feeds",
+    ],
   },
   {
-    title: "Oil & Markets",
-    body: "Short pulse explainers connecting crude prices, shipping routes, geopolitics, and consumer impact.",
-    Icon: TrendingUp,
-  },
-  {
-    title: "Science & Space",
-    body: "Visual updates on research breakthroughs, astronomy, climate, and discoveries that shine in motion.",
-    Icon: Rocket,
-  },
-  {
-    title: "AI & Tech Systems",
-    body: "Practical context on automation, models, software architecture, and the evolving creator workflow.",
+    title: "Deterministic Code",
+    accent: "text-[var(--amber)]",
+    iconBg: "bg-[var(--amber)]/12 text-[var(--amber)]",
     Icon: Cpu,
+    summary: "Enforces repeatable layout and audio checks so output stays consistent across runs.",
+    points: [
+      "Word-level caption timing and placement checks",
+      "Repeatable 1080×1920 vertical frame layouts",
+      "Normalized -16 LUFS narration loudness",
+      "Automated pre-render and post-render gates",
+    ],
+  },
+  {
+    title: "Human Accountability",
+    accent: "text-[var(--ink)]",
+    iconBg: "bg-[var(--surface-alt)] text-[var(--ink)]",
+    Icon: UserCheck,
+    summary: "Keeps editorial taste, source verification, and publishing judgment firmly human.",
+    points: [
+      "Verifies source trails and neutral framing",
+      "Edits scripts, captions, and visual prompts",
+      "Reviews flagged runs and error recovery rules",
+      "Owns the final publish decision on every reel",
+    ],
   },
 ];
 
-const llmTasks = [
-  "Synthesizing public reporting into tight research briefs",
-  "Drafting hooks and 45-second narration beats",
-  "Generating per-scene visual prompts matched to each line",
+const METHOD_STEPS = [
+  {
+    num: "01",
+    title: "Source & Frame",
+    detail:
+      "Public reporting and market releases are collected, deduplicated, and shaped into a sourced episode brief.",
+  },
+  {
+    num: "02",
+    title: "Voice & Timing",
+    detail:
+      "Narration is synthesized, loudness-normalized, and aligned with word-level caption timestamps.",
+  },
+  {
+    num: "03",
+    title: "9:16 Assembly",
+    detail:
+      "Hero frames, B-roll, motion typography, and music lock into a consistent tall-format composition.",
+  },
+  {
+    num: "04",
+    title: "Audit & Ship",
+    detail:
+      "Automated checks review contrast, margins, and audio before publication on the selected channels.",
+  },
 ];
 
-const deterministicTasks = [
-  "Word-level Whisper caption timing synced to the beat",
-  "Repeatable 9:16 Remotion brand layout and typography",
-  "Loudnorm audio targets, asset gates, and output audits",
+const CHANNELS = [
+  {
+    name: "YouTube Shorts",
+    handle: "@ZenCloud1Media",
+    href: "https://www.youtube.com/@ZenCloud1Media/shorts",
+    Icon: FaYoutube,
+    tone: "hover:border-[#ff0033]/60",
+  },
+  {
+    name: "TikTok",
+    handle: "@baku_retsu",
+    href: "https://www.tiktok.com/@baku_retsu",
+    Icon: FaTiktok,
+    tone: "hover:border-[var(--ink)]/50",
+  },
+  {
+    name: "Facebook Reels",
+    handle: "ZenCloudMedia",
+    href: "https://www.facebook.com/61573241866709",
+    Icon: FaFacebookF,
+    tone: "hover:border-[#1877f2]/60",
+  },
 ];
 
 export default function AboutPage() {
   return (
-    <PublicPageShell
-      eyebrow="About the studio"
-      title="Independent short-form explainers with source-first discipline."
-      intro="ZenCloudMedia is the publishing home for short-form video projects that turn fast-moving stories into clearer, more useful context."
-    >
-      {/* Interactive Studio Concept Art Banner */}
-      <InteractiveConceptArt
-        src="/images/concept-about-studio.jpg"
-        alt="Human silhouette stepping through an architectural threshold toward a luminous future horizon, flanked by tall 9:16 glass monoliths representing world news, markets, and science connected by teal and amber conduits"
-        captionLeft="Breaching the Future · Human Curiosity + 9:16 Media Systems"
-        captionRight="Deterministic + LLM"
-        captionTone="amber"
-        hotspots={[
-          {
-            id: "about-horizon",
-            label: "Human-Led Horizon",
-            note: "Editorial judgment sets direction before automation runs.",
-            xPercent: 50,
-            yPercent: 58,
-            tone: "amber",
-          },
-          {
-            id: "about-left",
-            label: "Research & Ingest",
-            note: "Public sources synthesized into structured NewsItem briefs.",
-            xPercent: 24,
-            yPercent: 46,
-            tone: "teal",
-          },
-          {
-            id: "about-right",
-            label: "9:16 Render Engine",
-            note: "Deterministic Remotion code locks timing, captions, and audits.",
-            xPercent: 76,
-            yPercent: 46,
-            tone: "amber",
-          },
-        ]}
-      />
-
-      {/* Studio Snapshot Bento */}
-      <section aria-label="Studio overview" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {studioPillars.map((item, idx) => (
-          <ScrollReveal key={item.label} delay={idx * 0.06}>
-            <div className="h-full rounded-2xl border border-[#141414]/10 bg-white/70 p-4 dark:border-[#f0ece4]/10 dark:bg-white/5">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#236b5d] dark:text-[#4eb89f]">
-                {item.label}
-              </p>
-              <p className="mt-2 text-lg font-semibold text-[#141414] dark:text-[#f0ece4]">
-                {item.value}
-              </p>
-              <p className="mt-1 text-sm leading-6 text-[#5b534a] dark:text-[#9e968c]">
-                {item.note}
-              </p>
-            </div>
-          </ScrollReveal>
-        ))}
-      </section>
-
-      {/* What ZenCloudMedia Publishes */}
-      <section>
-        <div className="mb-5">
-          <h2 className="text-2xl font-semibold text-[#141414] dark:text-[#f0ece4] sm:text-3xl">
-            What ZenCloudMedia publishes
-          </h2>
-          <p className="mt-2 max-w-3xl text-base leading-7 text-[#5b534a] dark:text-[#b8b0a6]">
-            The goal is not to chase every headline. The goal is to make selected
-            stories easier to understand through a tight script, readable motion
-            design, and a clear explanation of why the story matters.
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <main id="main-content" className="mx-auto max-w-7xl px-5 pb-24 pt-28 sm:px-8">
+        {/* Hero */}
+        <section className="max-w-4xl">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[var(--amber)]">
+            About the studio
           </p>
+          <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+            Deterministic + LLM ={" "}
+            <span className="font-editorial italic font-normal text-[var(--teal)]">
+              Best of Both Worlds.
+            </span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
+            AI helps draft. Software assembles the video. Editors check the
+            story. ZenCloudMedia combines fast synthesis with repeatable
+            vertical video production and human editorial judgment.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--accent-bg)] px-6 text-sm font-semibold text-[var(--accent-ink)]"
+            >
+              Browse featured videos
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/dashboard"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-semibold text-[var(--ink)] hover:border-[var(--amber)]"
+            >
+              Try the dashboard demo
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        {/* Studio KPI Strip */}
+        <section className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {STUDIO_METRICS.map((m) => (
+            <div
+              key={m.label}
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+            >
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
+                {m.label}
+              </p>
+              <p className="mt-2 font-mono text-3xl font-bold text-[var(--ink)]">
+                {m.value}
+              </p>
+              <p className="mt-1 text-xs text-[var(--muted)]">{m.note}</p>
+            </div>
+          ))}
+        </section>
+
+        {/* Interactive Concept Artwork */}
+        <div className="mt-10">
+          <InteractiveArtwork
+            src="/images/concept-about-studio.jpg"
+            alt="Human silhouette stepping into the future beside tall 9:16 monolith screens"
+            captionLeft="Breaching the Future · Human Curiosity + 9:16 Systems"
+            captionRight="Human-Led · 9:16 Systems"
+            spots={[
+              { id: "a-h", label: "Editorial judgment", note: "Editors choose the angle and approve the final cut.", xPercent: 50, yPercent: 58, tone: "amber" },
+              { id: "a-l", label: "Research & Ingest", note: "Public sources become structured episode briefs.", xPercent: 24, yPercent: 46, tone: "teal" },
+              { id: "a-r", label: "Deterministic Render", note: "Exact timing and audited MP4 output.", xPercent: 76, yPercent: 46, tone: "amber" },
+            ]}
+          />
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {coverageAreas.map(({ title, body, Icon }, idx) => (
-            <ScrollReveal key={title} delay={idx * 0.07}>
-              <article className="h-full rounded-2xl border border-[#141414]/10 bg-[#fffaf1] p-5 shadow-sm dark:border-[#f0ece4]/10 dark:bg-white/5">
-                <span className="grid size-10 place-items-center rounded-xl bg-[#e3f0ea] text-[#236b5d] dark:bg-[#162420] dark:text-[#4eb89f]">
+
+        {/* Three-Pillar Architecture */}
+        <section className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[var(--teal)]">
+                Operating Philosophy
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                Why three layers outperform a single prompt
+              </h2>
+            </div>
+            <Link
+              href="/editorial"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--amber)] hover:underline"
+            >
+              Read editorial policy
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-7 grid gap-5 lg:grid-cols-3">
+            {PILLARS.map(({ title, accent, iconBg, Icon, summary, points }) => (
+              <article
+                key={title}
+                className="flex flex-col rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6"
+              >
+                <span className={`grid size-11 place-items-center rounded-2xl ${iconBg}`}>
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 text-xl font-semibold text-[#141414] dark:text-[#f0ece4]">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-[#5b534a] dark:text-[#b8b0a6]">
-                  {body}
+                <h3 className={`mt-4 text-xl font-bold ${accent}`}>{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                  {summary}
                 </p>
+                <ul className="mt-5 space-y-2.5 border-t border-[var(--border)] pt-4 text-sm text-[var(--muted)]">
+                  {points.map((pt) => (
+                    <li key={pt} className="flex gap-2">
+                      <CheckCircle2
+                        className={`mt-0.5 size-4 shrink-0 ${accent}`}
+                        aria-hidden="true"
+                      />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </article>
-            </ScrollReveal>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      {/* Deterministic + LLM Split */}
-      <section className="rounded-3xl border border-[#141414]/10 bg-white/60 p-6 dark:border-[#f0ece4]/10 dark:bg-white/5 sm:p-7">
-        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#236b5d] dark:text-[#4eb89f]">
-              <Layers className="size-4" aria-hidden="true" />
-              Production philosophy
+        {/* Proof Strip */}
+        <div className="mt-14 overflow-hidden rounded-3xl border border-[var(--border)]">
+          <EditorialProofStrip />
+        </div>
+
+        {/* 4-Stage Studio Method */}
+        <section className="mt-16 rounded-3xl border border-[var(--border)] bg-[#0e100e] p-7 text-[#f3efe6] sm:p-10">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <p className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#f6bc53]">
+                <Workflow className="size-3.5" aria-hidden="true" />
+                Production Method
+              </p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">
+                From headline to audited vertical reel
+              </h2>
+            </div>
+            <Link
+              href="/#simulator"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 font-mono text-xs font-semibold text-[#f3efe6] hover:border-[#f6bc53]"
+            >
+              Open 8-step simulator
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {METHOD_STEPS.map((s) => (
+              <div
+                key={s.num}
+                className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+              >
+                <p className="font-mono text-xs font-bold text-[#4eb89f]">
+                  {s.num} / 04
+                </p>
+                <h3 className="mt-2 text-lg font-bold text-[#f3efe6]">
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#b8b1a5]">
+                  {s.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Where We Publish + Contact */}
+        <section className="mt-16 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7">
+            <p className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--teal)]">
+              <Layers className="size-3.5" aria-hidden="true" />
+              Where we publish
             </p>
-            <h2 className="mt-1 text-2xl font-semibold text-[#141414] dark:text-[#f0ece4]">
-              Deterministic + LLM = Best of Both Worlds.
+            <h2 className="mt-2 text-2xl font-bold tracking-tight">
+              Follow the daily feeds
             </h2>
-          </div>
-          <Link
-            href="/#pipeline"
-            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-semibold text-[#236b5d] transition hover:opacity-80 dark:text-[#4eb89f]"
-          >
-            View 3D pipeline
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-[#236b5d]/20 bg-[#e3f0ea]/50 p-5 dark:border-[#4eb89f]/25 dark:bg-[#162420]/70">
-            <h3 className="flex items-center gap-2 text-base font-semibold text-[#1c4b42] dark:text-[#4eb89f]">
-              <Bot className="size-4" aria-hidden="true" />
-              Where LLMs accelerate
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm leading-6 text-[#35443f] dark:text-[#d0dcd8]">
-              {llmTasks.map((task) => (
-                <li key={task} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-1 size-4 shrink-0 text-[#236b5d] dark:text-[#4eb89f]" aria-hidden="true" />
-                  <span>{task}</span>
-                </li>
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              {CHANNELS.map(({ name, handle, href, Icon, tone }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg)]/60 p-4 transition-colors ${tone}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <Icon className="size-4 text-[var(--ink)]" aria-hidden="true" />
+                    <ArrowUpRight className="size-3.5 text-[var(--muted)]" aria-hidden="true" />
+                  </div>
+                  <div className="mt-4">
+                    <p className="text-sm font-bold text-[var(--ink)]">{name}</p>
+                    <p className="font-mono text-[11px] text-[var(--muted)]">{handle}</p>
+                  </div>
+                </a>
               ))}
-            </ul>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-[#c4943e]/30 bg-[#fbf0d9]/60 p-5 dark:border-[#f6bc53]/25 dark:bg-[#2a2113]/70">
-            <h3 className="flex items-center gap-2 text-base font-semibold text-[#7b510d] dark:text-[#f6bc53]">
-              <ShieldCheck className="size-4" aria-hidden="true" />
-              What deterministic code locks in
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm leading-6 text-[#4d3f28] dark:text-[#e3dacb]">
-              {deterministicTasks.map((task) => (
-                <li key={task} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-1 size-4 shrink-0 text-[#b67a16] dark:text-[#f6bc53]" aria-hidden="true" />
-                  <span>{task}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7">
+            <div>
+              <p className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--amber)]">
+                <ShieldCheck className="size-3.5" aria-hidden="true" />
+                Direct contact
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight">
+                Questions, tips, or feedback?
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                Reach the studio directly for corrections, source suggestions,
+                or collaborations.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="mailto:zen1cloud1@gmail.com"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[var(--accent-bg)] px-5 text-sm font-semibold text-[var(--accent-ink)]"
+              >
+                zen1cloud1@gmail.com
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Why this site exists + Navigation CTAs */}
-      <section className="space-y-4">
-        <h2 className="text-2xl font-semibold text-[#141414] dark:text-[#f0ece4]">
-          Why this site exists
-        </h2>
-        <p className="max-w-3xl">
-          Social platforms are great for distribution, but they are not enough as
-          a permanent home. ZenCloudMedia keeps the archive, editorial standards,
-          contact information, and publishing context in one place so viewers can
-          understand the craft behind every reel instead of only catching a clip
-          in a feed.
-        </p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Link
-            href="/reels"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#141414] px-5 py-2.5 text-sm font-semibold text-[#f3efe6] transition hover:bg-[#2f3f3a] dark:bg-[#f0ece4] dark:text-[#141414] dark:hover:bg-[#d9d5cc]"
-          >
-            Browse reels archive
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/editorial-policy"
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#141414]/15 px-5 py-2.5 text-sm font-semibold transition hover:bg-[#141414]/5 dark:border-[#f0ece4]/20 dark:hover:bg-white/5"
-          >
-            Read editorial policy
-          </Link>
-        </div>
-      </section>
-
-      {/* Contact card */}
-      <section className="flex flex-col gap-4 rounded-2xl border border-[#141414]/10 bg-[#fffaf1] p-6 dark:border-[#f0ece4]/10 dark:bg-white/5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-xl font-semibold text-[#141414] dark:text-[#f0ece4]">
-            Questions, corrections, or collaborations
-          </h2>
-          <p className="mt-1 text-sm leading-6 text-[#5b534a] dark:text-[#b8b0a6]">
-            Reach out directly for notes on published reels, sourcing, or rights.
-          </p>
-        </div>
-        <a
-          href={`mailto:${contactEmail}`}
-          className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border border-[#236b5d]/25 bg-[#e3f0ea] px-5 py-2.5 text-sm font-semibold text-[#1c4b42] transition hover:opacity-90 dark:border-[#4eb89f]/30 dark:bg-[#162420] dark:text-[#4eb89f]"
-        >
-          <Mail className="size-4" aria-hidden="true" />
-          {contactEmail}
-        </a>
-      </section>
-    </PublicPageShell>
+        </section>
+      </main>
+      <StudioFooter />
+    </div>
   );
 }

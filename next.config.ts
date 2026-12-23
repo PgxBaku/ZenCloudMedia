@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -44,6 +45,16 @@ const nextConfig: NextConfig = {
       {
         source: "/resume",
         destination: "/pgx/resume",
+        permanent: true,
+      },
+      {
+        source: "/launch",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/editorial-policy",
+        destination: "/editorial",
         permanent: true,
       },
     ];

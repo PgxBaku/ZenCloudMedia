@@ -1,312 +1,230 @@
-import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Radio, Sparkles } from "lucide-react";
-import { FaFacebookF, FaTiktok, FaYoutube } from "react-icons/fa6";
-import Hero3DStage from "./components/Hero3DStage";
-import HeroLoopVideo from "./components/HeroLoopVideo";
-import NavBar from "./components/NavBar";
-import Pipeline3DStack from "./components/Pipeline3DStack";
-import ReelSection from "./components/ReelSection";
-import ScrollReveal from "./components/ScrollReveal";
-import { contactEmail } from "@/app/lib/constants";
+import { ArrowRight, Briefcase, Cpu } from "lucide-react";
+import AutopilotLaunchHero from "./components/AutopilotLaunchHero";
+import EditorialProofStrip from "./components/EditorialProofStrip";
+import FilterableReelsGrid from "./components/FilterableReelsGrid";
+import InteractiveArtwork from "./components/InteractiveArtwork";
+import KineticMarquee from "./components/KineticMarquee";
+import MorphingSeriesGrid from "./components/MorphingSeriesGrid";
+import PipelineSimulator from "./components/PipelineSimulator";
+import ScrollChapterStage from "./components/ScrollChapterStage";
+import StudioFooter from "./components/StudioFooter";
+import { getLiveReels } from "./lib/liveReels";
 
-const socialLinks = [
-  {
-    name: "YouTube",
-    label: "Watch the Shorts archive",
-    href: "https://www.youtube.com/@ZenCloud1Media/shorts",
-    Icon: FaYoutube,
-    accent: "bg-[#ff0033]",
-  },
-  {
-    name: "Facebook",
-    label: "Follow the Reels feed",
-    href: "https://www.facebook.com/61573241866709",
-    Icon: FaFacebookF,
-    accent: "bg-[#1877f2]",
-  },
-  {
-    name: "TikTok",
-    label: "Catch the vertical cuts",
-    href: "https://www.tiktok.com/@baku_retsu",
-    Icon: FaTiktok,
-    accent: "bg-[#111111] dark:bg-[#3d3d3d]",
-  },
-];
+export const revalidate = 300;
 
-const heroPhrases = [
-  "Fast stories, clear reels, receipts included.",
-  "Turning noisy headlines into clear vertical explainers.",
-  "Short reels that make fast-moving stories easier to understand.",
-  "AI-assisted reels for news, markets, science, and the weird edge of now.",
-  "Receipts-first reels for a world moving too fast.",
-  "Clear, sourced explainers built for the scroll.",
-  "Newsroom pace, creator rhythm, software precision.",
-  "Making sense of the scroll, one sourced reel at a time.",
-  "Short-form video for stories that deserve more than a headline.",
-  "Fast context for news, markets, science, and everything in motion.",
-];
+export default async function HomePage() {
+  const reels = await getLiveReels();
 
-
-const principles = [
-  {
-    title: "Sourced first",
-    body: "Each reel starts with a tight research pass, visible source trails, and a bias toward verifiable context.",
-  },
-  {
-    title: "Built in motion",
-    body: "Remotion turns every story into repeatable, branded video systems instead of one-off edits.",
-  },
-  {
-    title: "Made for the scroll",
-    body: "Vertical pacing, readable frames, punchy narration, and platform-ready captions shape the final cut.",
-  },
-];
-
-export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-clip bg-[#f3efe6] text-[#141414] dark:bg-[#111210] dark:text-[#f0ece4]">
-      <Hero3DStage
-        navSlot={<NavBar key="nav-slot" />}
-        heroLeftSlot={
-          <div key="hero-left-slot" className="flex flex-col justify-between gap-10">
-            <div>
-              <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#236b5d]/25 bg-[#e3f0ea] px-4 py-2 text-sm font-semibold uppercase tracking-[0.16em] text-[#236b5d] dark:border-[#4eb89f]/25 dark:bg-[#162420] dark:text-[#4eb89f]">
-                <Sparkles className="size-4" aria-hidden="true" />
-                Short-form news reels
-              </p>
-              <h1
-                aria-label="Fast stories, clear reels, receipts included."
-                className="hero-rotator max-w-4xl pl-7 pr-4 text-4xl font-medium italic leading-tight tracking-tight sm:pl-10 sm:text-6xl lg:text-7xl"
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <main id="main-content">
+        {/* Scroll-Scrubbed Reels Launch Hero */}
+        <AutopilotLaunchHero reels={reels} />
+
+        <KineticMarquee />
+        <EditorialProofStrip />
+
+        {/* Featured Videos & Channels */}
+        <section className="px-5 py-20 sm:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[var(--amber)]">
+                  Featured videos &amp; channels
+                </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-5xl">
+                  Watch{" "}
+                  <span className="font-editorial italic font-normal text-[var(--teal)]">
+                    featured reels.
+                  </span>
+                </h2>
+              </div>
+              <Link
+                href="/reels"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[var(--teal)] hover:underline"
               >
-                {heroPhrases.map((phrase, index) => (
-                  <span
-                    key={phrase}
-                    aria-hidden="true"
-                    className="hero-phrase"
-                    style={{ animationDelay: `${index * 3}s` }}
-                  >
-                    {phrase}
-                  </span>
-                ))}
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#5b534a] dark:text-[#9e968c] sm:text-xl">
-                ZenCloudMedia is my publishing studio for AI-assisted news
-                reels, market explainers, science updates, and motion-lab
-                experiments built from an LLM-researched Remotion 9:16 video
-                pipeline.
-              </p>
+                Browse featured videos
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
+            <FilterableReelsGrid tracks={reels} />
+          </div>
+        </section>
 
-            <div className="grid gap-3 sm:grid-cols-3" id="socials">
-              {socialLinks.map(({ name, label, href, Icon, accent }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex min-h-28 flex-col justify-between rounded-2xl border border-[#141414]/10 bg-white/72 p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#141414]/25 hover:bg-white dark:border-[#f0ece4]/10 dark:bg-[#2a2622] dark:hover:border-[#f0ece4]/25 dark:hover:bg-[#322e2a]"
-                >
-                  <span
-                    className={`grid size-11 place-items-center rounded-full text-white ${accent}`}
-                  >
-                    <Icon className="size-5" aria-hidden="true" />
+        {/* Scroll-Driven Four-Phase Story */}
+        <ScrollChapterStage />
+
+        {/* Series Cards */}
+        <section className="border-b border-[var(--border)] bg-[#0c0d0b] px-5 py-20 text-[#f3efe6] sm:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#4eb89f]">
+                  Our four series
+                </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-5xl">
+                  Explore every{" "}
+                  <span className="font-editorial italic font-normal text-[#f6bc53]">
+                    editorial track.
                   </span>
-                  <span>
-                    <span className="flex items-center justify-between text-base font-semibold">
-                      {name}
-                      <ArrowUpRight
-                        className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <span className="mt-1 block text-sm leading-5 text-[#685f55] dark:text-[#9e968c]">
-                      {label}
-                    </span>
-                  </span>
-                </a>
-              ))}
+                </h2>
+              </div>
+              <Link
+                href="/reels"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#f6bc53] hover:underline"
+              >
+                Browse videos
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
-
-            <a
-              href={`mailto:${contactEmail}`}
-              className="group flex w-fit items-center gap-3 rounded-full border border-[#141414]/10 bg-[#141414] px-5 py-3 text-sm font-semibold text-[#f3efe6] transition hover:bg-[#2f3f3a] dark:border-[#f0ece4]/10 dark:bg-[#f0ece4] dark:text-[#141414] dark:hover:bg-[#d9d5cc]"
-            >
-              Contact: {contactEmail}
-              <ArrowUpRight
-                className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
+            <MorphingSeriesGrid />
           </div>
-        }
-        reelSlot={
-          <div
-            key="reel-slot"
-            id="reels"
-            className="relative h-full min-h-[620px] overflow-hidden rounded-[26px] bg-[#131817] p-5 text-white shadow-2xl shadow-black/30 dark:bg-[#0d1210]"
-          >
-            <HeroLoopVideo />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(246,188,83,0.35),transparent_24%),radial-gradient(circle_at_82%_16%,rgba(65,151,133,0.4),transparent_25%),linear-gradient(145deg,rgba(19,24,23,0.88)_0%,rgba(32,51,47,0.82)_45%,rgba(228,208,173,0.45)_100%)]" />
-            <div className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:30px_30px]" />
-            <Suspense
-              fallback={
-                <div className="relative flex h-full min-h-[580px] flex-col justify-between">
-                  <div className="flex items-center justify-between text-sm text-white/70">
-                    <span>Vertical reel system</span>
-                    <span>9:16 / sourced / captioned</span>
-                  </div>
-                  <div className="flex flex-1 items-center justify-center">
-                    <div className="flex gap-2">
-                      {[0, 1, 2].map((i) => (
-                        <div
-                          key={i}
-                          className="h-40 w-28 animate-pulse rounded-xl bg-white/10"
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="grid gap-4 rounded-3xl border border-white/20 bg-black/28 p-5 backdrop-blur-md sm:grid-cols-[auto_1fr]">
-                    <span className="grid size-14 place-items-center rounded-full bg-[#f6bc53] text-[#141414]" />
-                    <div>
-                      <p className="text-2xl font-semibold leading-tight">
-                        A living archive for the reels I publish across the web.
-                      </p>
-                      <p className="mt-3 text-sm leading-6 text-white/68">
-                        Newsroom energy, creator speed, and software-driven
-                        consistency in one public home.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              }
-            >
-              <ReelSection />
-            </Suspense>
-          </div>
-        }
-      />
+        </section>
 
-      <Pipeline3DStack sectionId="pipeline" />
+        {/* Eight-Stage Production Simulator */}
+        <PipelineSimulator />
 
-      <section id="about" className="px-5 py-16 sm:px-8 lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          <ScrollReveal className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
-            <div>
-              <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-[#236b5d] dark:text-[#4eb89f]">
-                <Radio className="size-4" aria-hidden="true" />
-                What the brand is about
+        {/* Interactive Reels Management Dashboard Preview */}
+        <section className="px-5 pb-20 sm:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 shadow-xl sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[var(--amber)]">
+                Production Console Demo
               </p>
-              <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-                Clear reels for noisy topics.
+              <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                Explore the interactive studio dashboard.
               </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                Sample data only: see how a reel moves from draft to review
+                across queue management, schedules, simulated render previews,
+                logs, run history, error rules, and an episode file editor.
+              </p>
             </div>
-            <p className="max-w-3xl text-lg leading-8 text-[#5b534a] dark:text-[#9e968c]">
-              ZenCloudMedia turns fast-moving material into short explainers
-              that respect the viewer: direct framing, readable visuals, source
-              awareness, and a repeatable motion identity across every channel.
-            </p>
-          </ScrollReveal>
-
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {principles.map((item, index) => (
-              <ScrollReveal key={item.title} delay={index * 0.08}>
-                <article className="h-full rounded-3xl border border-[#141414]/10 bg-[#fffaf1] p-6 shadow-sm dark:border-[#f0ece4]/10 dark:bg-[#191612]">
-                  <h3 className="text-2xl font-semibold">{item.title}</h3>
-                  <p className="mt-4 text-base leading-7 text-[#62594f] dark:text-[#9e968c]">
-                    {item.body}
-                  </p>
-                </article>
-              </ScrollReveal>
-            ))}
+            <Link
+              href="/dashboard"
+              className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-full bg-[var(--accent-bg)] px-6 text-sm font-semibold text-[var(--accent-ink)]"
+            >
+              Open dashboard demo
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <footer className="px-5 pb-12 sm:px-8 lg:px-10">
-        <div className="mx-auto max-w-7xl border-t border-[#141414]/10 pt-12 dark:border-[#f0ece4]/10">
-          <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="grid size-9 place-items-center overflow-hidden rounded-full bg-[#141414]">
-                  <Image
-                    src="/zencloudmedia-logo.png"
-                    alt=""
-                    width={36}
-                    height={36}
-                    className="size-full object-cover"
-                  />
-                </span>
-                <span className="font-semibold">ZenCloudMedia</span>
+        {/* Technology & Consulting */}
+        <section id="consulting" className="px-5 pb-20 sm:px-8">
+          <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-2">
+            <article className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9">
+              <div>
+                <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--teal)]">
+                  <Cpu className="size-3.5" aria-hidden="true" />
+                  Technology
+                </p>
+                <h2 className="mt-2.5 text-2xl font-bold tracking-tight sm:text-3xl">
+                  Built on repeatable video engineering.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                  We pair language-model drafting with code-driven vertical
+                  assembly, word-level caption timing, target loudness checks,
+                  and human review gates—so content stays calm, legible, and
+                  consistent across channels.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px]">
+                  {[
+                    "AI-assisted drafting",
+                    "Code-driven 9:16 layouts",
+                    "Caption timing",
+                    "Pre-publish checks",
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-[var(--border)] bg-[var(--bg)]/70 px-3 py-1 text-[var(--ink)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <p className="mt-3 max-w-xs text-sm leading-6 text-[#5b534a] dark:text-[#9e968c]">
-                AI-assisted short-form reels for news, markets, science, and
-                everything in motion.
-              </p>
-            </div>
-
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#5b534a] dark:text-[#9e968c]">
-                Find me on
-              </p>
-              <div className="flex gap-3">
-                {socialLinks.map(({ name, href, Icon, accent }) => (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={name}
-                    className={`grid size-9 place-items-center rounded-full text-white transition hover:opacity-80 ${accent}`}
-                  >
-                    <Icon className="size-4" aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#5b534a] dark:text-[#9e968c]">
-                Contact
-              </p>
-              <a
-                href={`mailto:${contactEmail}`}
-                className="inline-flex min-h-[32px] items-center py-1 text-sm font-medium text-[#141414] transition hover:text-[#236b5d] dark:text-[#f0ece4] dark:hover:text-[#4eb89f]"
-              >
-                {contactEmail}
-              </a>
-            </div>
-
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#5b534a] dark:text-[#9e968c]">
-                Site
-              </p>
-              <div className="grid gap-0.5 text-sm text-[#5b534a] dark:text-[#9e968c]">
-                <Link href="/about" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
-                  About
-                </Link>
-                <Link href="/reels" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
-                  Reels archive
-                </Link>
-                <Link href="/editorial-policy" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
-                  Editorial policy
-                </Link>
-                <Link href="/privacy" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
-                  Privacy
-                </Link>
-                <Link href="/terms" className="inline-flex min-h-[32px] items-center py-1 hover:text-[#236b5d] dark:hover:text-[#4eb89f]">
-                  Terms
+              <div className="mt-7">
+                <Link
+                  href="/#simulator"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--teal)]"
+                >
+                  Explore the 8 stages
+                  <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
-            </div>
+            </article>
+
+            <article className="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[#0e100e] p-7 text-[#f3efe6] shadow-xl sm:p-9">
+              <div>
+                <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#f6bc53]">
+                  <Briefcase className="size-3.5" aria-hidden="true" />
+                  Consulting
+                </p>
+                <h2 className="mt-2.5 text-2xl font-bold tracking-tight sm:text-3xl">
+                  Advisory for modern content workflows.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#b8b1a5]">
+                  Available for select consulting engagements helping teams
+                  design source-first AI drafting workflows, repeatable short-form
+                  video production, quality gates, and operator review
+                  dashboards.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px]">
+                  {[
+                    "Workflow architecture",
+                    "AI review guardrails",
+                    "Short-form automation",
+                    "Console design",
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[#f3efe6]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="mailto:zen1cloud1@gmail.com?subject=ZenCloudMedia%20Consulting%20Inquiry"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#f6bc53] px-5 text-sm font-semibold text-[#0d0d0d] transition-opacity hover:opacity-90"
+                >
+                  Discuss a project
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 text-sm font-semibold text-[#f3efe6] hover:border-[#4eb89f]"
+                >
+                  View dashboard demo
+                </Link>
+              </div>
+            </article>
           </div>
+        </section>
 
-          <p className="mt-12 text-sm text-[#5b534a] dark:text-[#9e968c]">
-            © {new Date().getFullYear()} ZenCloudMedia. All rights reserved.
-          </p>
-        </div>
-      </footer>
-    </main>
+        {/* Scrollytelling Hotspot Viewer */}
+        <section className="px-5 pb-20 sm:px-8">
+          <div className="mx-auto max-w-7xl">
+            <InteractiveArtwork
+              src="/images/concept-reels-archive.jpg"
+              alt="Human silhouettes advancing toward four monumental tall 9:16 glass portals representing World News, Oil Price Pulse, Science and Space, and AI and Technology"
+              captionLeft="Our four series · World · Energy · Science · AI"
+              captionRight="World · Energy · Science · AI"
+              spots={[
+                { id: "v4-w", label: "World News", note: "Global context without noise.", xPercent: 20, yPercent: 48, tone: "teal" },
+                { id: "v4-o", label: "Oil Price Pulse", note: "Markets, shipping, and energy pressure.", xPercent: 40, yPercent: 45, tone: "amber" },
+                { id: "v4-s", label: "Science & Space", note: "Discoveries designed for motion.", xPercent: 60, yPercent: 45, tone: "teal" },
+                { id: "v4-a", label: "AI & Tech", note: "AI tools and how they affect daily life.", xPercent: 80, yPercent: 48, tone: "amber" },
+              ]}
+            />
+          </div>
+        </section>
+      </main>
+      <StudioFooter />
+    </div>
   );
 }

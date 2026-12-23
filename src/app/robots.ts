@@ -1,14 +1,26 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+
+const AI_CRAWLERS = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-Web",
+  "PerplexityBot",
+  "Google-Extended",
+  "Applebot-Extended",
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      {
-        userAgent: "*",
+      { userAgent: "*", allow: "/" },
+      ...AI_CRAWLERS.map((userAgent) => ({
+        userAgent,
         allow: "/",
-        disallow: ["/admin/", "/admin"],
-      },
+      })),
     ],
     sitemap: "https://www.zencloudweb.com/sitemap.xml",
+    host: "https://www.zencloudweb.com",
   };
 }

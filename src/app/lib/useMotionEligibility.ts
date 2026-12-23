@@ -30,7 +30,5 @@ export function useIsDesktopMotionEligible(): boolean {
 }
 
 export function useIsPipeline3DEligible(): boolean {
-  return useMediaQuery(
-    "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)",
-  );
+  return useIsDesktopMotionEligible();
 }
