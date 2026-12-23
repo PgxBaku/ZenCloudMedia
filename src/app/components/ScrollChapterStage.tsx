@@ -65,11 +65,12 @@ export default function ScrollChapterStage() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const clamped = Math.max(0, Math.min(1, latest));
+    // Finish at 100% by 85% of the track so the final phase holds visibly before releasing
+    const clamped = Math.max(0, Math.min(1, latest / 0.85));
     const nextPct = Math.round(clamped * 100);
     const nextIdx = Math.min(
       CHAPTERS.length - 1,
-      Math.floor(clamped * CHAPTERS.length),
+      Math.floor(clamped * CHAPTERS.length * 0.999),
     );
     setPct((prev) => (prev === nextPct ? prev : nextPct));
     setChapterIdx((prev) => (prev === nextIdx ? prev : nextIdx));
@@ -134,7 +135,7 @@ export default function ScrollChapterStage() {
     <section
       id="story"
       ref={wrapperRef}
-      className="relative h-[300vh] scroll-mt-20 bg-[#0c0d0b]"
+      className="relative h-[340vh] scroll-mt-20 bg-[#0c0d0b]"
     >
       <div className="sticky top-16 flex h-[calc(100vh-4rem)] items-center overflow-hidden border-y border-[#f3efe6]/10">
         {/* Crossfading chapter backdrop */}
