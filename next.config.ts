@@ -29,6 +29,25 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/",
+        headers: [
+          {
+            key: "X-AI-Guestbook",
+            value: "https://www.zencloudweb.com/guestbook/text",
+          },
+        ],
+      },
+      {
+        source: "/guestbook",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '</guestbook/text>; rel="alternate"; type="text/plain", </api/guestbook>; rel="alternate"; type="application/json", </api/guestbook/openapi.json>; rel="service-desc"; type="application/openapi+json"',
+          },
+        ],
+      },
+      {
         source: "/reels/:path*",
         headers: [
           {

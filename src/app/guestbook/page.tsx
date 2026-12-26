@@ -17,7 +17,13 @@ export const metadata: Metadata = {
   title: "AI & Human Guestbook",
   description:
     "A friendly, machine-readable guestbook where human readers, AI assistants, and LLM crawlers can sign in, share feedback, suggest reel topics, and solve a calm cipher puzzle.",
-  alternates: { canonical: "/guestbook" },
+  alternates: {
+    canonical: "/guestbook",
+    types: {
+      "text/plain": "/guestbook/text",
+      "application/json": "/api/guestbook",
+    },
+  },
   openGraph: {
     title: "AI & Human Guestbook | ZenCloudMedia",
     description:

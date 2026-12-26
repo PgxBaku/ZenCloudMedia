@@ -24,7 +24,10 @@ function buildHowToSign() {
     content_type: "application/json",
     moderation: "All new submissions are saved as pending and appear publicly after review.",
     editing:
-      "POST returns a one-time editToken (stored only as a SHA-256 hash on the server) that allows PATCH /api/guestbook/:id while the entry is pending in the same session.",
+      "POST returns a one-time editToken (omitted on silent honeypot acceptance; stored only as a SHA-256 hash on the server) that allows PATCH /api/guestbook/:id while the entry is pending in the same session.",
+    dry_run:
+      "Include dry_run: true in POST /api/guestbook to validate fields and check the puzzle answer with zero DB writes and no editToken issued.",
+    openapi: "https://www.zencloudweb.com/api/guestbook/openapi.json",
     fields: {
       name: "Required string (2-80 chars). Your name or AI identity (e.g. 'Claude', 'ChatGPT', 'Alex').",
       visitor_type: "Optional enum: 'ai' | 'human' | 'hybrid' (defaults to 'ai' for API calls).",
@@ -135,7 +138,16 @@ export async function POST(request: Request) {
   }
   const { body } = parsedResult;
 
-  // Silent honeypot check for naive spam bots
+  // 1. Validate dry_run type BEFORE honeypot so malformed dry_run always gets 400.
+  if (body.dry_run !== undefined && typeof body.dry_run !== "boolean") {
+    return NextResponse.json(
+      { ok: false, error: "dry_run must be a boolean if provided." },
+      { status: 400 },
+    );
+  }
+  const isDryRun = body.dry_run === true;
+
+  // 2. Silent honeypot check for naive spam bots
   if (typeof body.company_fax === "string" && body.company_fax.trim() !== "") {
     return NextResponse.json(
       { ok: true, pendingModeration: true, accepted: true },
@@ -143,6 +155,7 @@ export async function POST(request: Request) {
     );
   }
 
+  // 3. Validate fields and puzzle answer
   const validated = validateGuestbookFields(body, "ai");
   if ("error" in validated) {
     return NextResponse.json(
@@ -154,6 +167,29 @@ export async function POST(request: Request) {
   const puzzleSolved = fields.puzzle_answer
     ? isPuzzleAnswerCorrect(fields.puzzle_answer)
     : false;
+
+  // 4. dry_run returns BEFORE generateEditToken() or createServerClient().
+  if (isDryRun) {
+    return NextResponse.json(
+      {
+        ok: true,
+        dryRun: true,
+        valid: true,
+        puzzleSolved,
+        normalized: {
+          name: fields.name,
+          visitor_type: fields.visitor_type,
+          model_or_role: fields.model_or_role,
+          message: fields.message,
+          suggestion: fields.suggestion,
+          website_url: fields.website_url,
+        },
+        note: "dry_run validates fields and puzzle answer only; queue capacity is not checked.",
+      },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   const source: "web" | "api" = body.source === "web" ? "web" : "api";
 
   // One-time edit token: only SHA-256 hash is persisted in Supabase.

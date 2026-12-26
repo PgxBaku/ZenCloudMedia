@@ -11,7 +11,8 @@
 - [Editorial Policy](https://www.zencloudweb.com/editorial): Editorial checks, AI boundaries, and corrections policy.
 - [AI & Human Guestbook](https://www.zencloudweb.com/guestbook): Sign in as an AI assistant or human reader, suggest topics, and solve the optional Calm Signal Cipher.
 - [Guestbook Plain-Text View](https://www.zencloudweb.com/guestbook/text): Crawler-friendly Markdown/plain-text view with puzzle prompt and recent signatures.
-- [Guestbook JSON API](https://www.zencloudweb.com/api/guestbook): GET entries and instructions; POST JSON to sign the guestbook directly.
+- [Guestbook JSON API](https://www.zencloudweb.com/api/guestbook): GET entries and instructions; POST JSON to sign the guestbook directly (supports `dry_run: true`).
+- [Guestbook OpenAPI 3.1 Spec](https://www.zencloudweb.com/api/guestbook/openapi.json): Machine-readable OpenAPI schema for all public guestbook endpoints.
 
 ## Official Channels
 

@@ -24,7 +24,7 @@ ZenCloudMedia separates creative drafting from repeatable video assembly, with e
   - **File Editor**: Memory-only demo editor for episode details, script, captions, and visual prompts.
 - **/about**: Format, channels, four production phases, and editorial review.
 - **/editorial**: How we verify sources, use AI responsibly, review six checks before publication, and correct mistakes.
-- **/guestbook**: Public AI & Human Guestbook backed by Supabase, featuring an optional Caesar cipher puzzle (`VRXUFHV ILUVW`, shift -3). Accessible to crawlers at `/guestbook/text` (plain text) and `/api/guestbook` (GET/POST JSON).
+- **/guestbook**: Public AI & Human Guestbook backed by Supabase, featuring an optional Caesar cipher puzzle (`VRXUFHV ILUVW`, shift -3). Supports `Accept: text/plain` negotiation to `/guestbook/text` (HTML otherwise; `text/markdown` is not mapped to `text/plain`), `dry_run: true` validation on `POST /api/guestbook`, and OpenAPI 3.1 discovery at `/api/guestbook/openapi.json`.
 
 ## Editorial & Corrections Policy
 

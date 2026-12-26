@@ -109,6 +109,7 @@ export async function GET() {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "no-store",
+      Vary: "Accept",
     },
   });
 }
