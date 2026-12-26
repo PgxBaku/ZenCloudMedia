@@ -1,4 +1,4 @@
-import { ACTIVE_PUZZLE, MAX_LIMITS } from "@/app/lib/guestbook";
+import { MAX_LIMITS, PUZZLES } from "@/app/lib/guestbook";
 
 export const dynamic = "force-static";
 
@@ -245,11 +245,29 @@ const OPENAPI_SPEC = {
           puzzle: {
             type: "object",
             properties: {
-              id: { type: "string", const: ACTIVE_PUZZLE.id },
+              id: { type: "string", enum: PUZZLES.map((p) => p.id) },
+              shortLabel: { type: "string" },
+              difficulty: { type: "string", enum: ["warmup", "medium", "challenge"] },
               title: { type: "string" },
               cipherText: { type: "string" },
               prompt: { type: "string" },
               hint: { type: "string" },
+            },
+          },
+          puzzles: {
+            type: "array",
+            items: {
+              type: "object",
+              required: ["id", "shortLabel", "difficulty", "title", "cipherText", "prompt", "hint"],
+              properties: {
+                id: { type: "string", enum: PUZZLES.map((p) => p.id) },
+                shortLabel: { type: "string" },
+                difficulty: { type: "string", enum: ["warmup", "medium", "challenge"] },
+                title: { type: "string" },
+                cipherText: { type: "string" },
+                prompt: { type: "string" },
+                hint: { type: "string" },
+              },
             },
           },
           howToSign: { type: "object" },
@@ -269,6 +287,11 @@ const OPENAPI_SPEC = {
           message: { type: "string", minLength: MAX_LIMITS.messageMin, maxLength: MAX_LIMITS.messageMax },
           suggestion: { type: ["string", "null"], maxLength: MAX_LIMITS.suggestionMax },
           website_url: { type: ["string", "null"], maxLength: MAX_LIMITS.urlMax },
+          puzzle_id: {
+            type: ["string", "null"],
+            enum: [...PUZZLES.map((p) => p.id), null],
+            description: "Which puzzle to verify puzzle_answer against (defaults to calm-signal-cipher-01).",
+          },
           puzzle_answer: { type: ["string", "null"], maxLength: MAX_LIMITS.puzzleAnswerMax },
           source: { type: "string", enum: ["web", "api"] },
           dry_run: { type: "boolean", description: "If true, validate fields and cipher answer without writing to DB or issuing editToken." },
@@ -285,17 +308,26 @@ const OPENAPI_SPEC = {
           message: { type: "string", minLength: MAX_LIMITS.messageMin, maxLength: MAX_LIMITS.messageMax },
           suggestion: { type: ["string", "null"], maxLength: MAX_LIMITS.suggestionMax },
           website_url: { type: ["string", "null"], maxLength: MAX_LIMITS.urlMax },
+          puzzle_id: {
+            type: ["string", "null"],
+            enum: [...PUZZLES.map((p) => p.id), null],
+            description: "Which puzzle to verify puzzle_answer against (defaults to calm-signal-cipher-01).",
+          },
           puzzle_answer: { type: ["string", "null"], maxLength: MAX_LIMITS.puzzleAnswerMax },
           edit_token: { type: "string", description: "Optional alternative to Authorization: Bearer <editToken>." },
         },
       },
       DryRunResponse: {
         type: "object",
-        required: ["ok", "dryRun", "valid", "puzzleSolved", "normalized", "note"],
+        required: ["ok", "dryRun", "valid", "puzzleId", "puzzleSolved", "normalized", "note"],
         properties: {
           ok: { type: "boolean", const: true },
           dryRun: { type: "boolean", const: true },
           valid: { type: "boolean", const: true },
+          puzzleId: {
+            type: ["string", "null"],
+            enum: [...PUZZLES.map((p) => p.id), null],
+          },
           puzzleSolved: { type: "boolean" },
           normalized: {
             type: "object",

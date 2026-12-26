@@ -4,8 +4,8 @@ import { ArrowLeft, Bot } from "lucide-react";
 import GuestbookClient from "../components/GuestbookClient";
 import StudioFooter from "../components/StudioFooter";
 import {
-  ACTIVE_PUZZLE,
   GUESTBOOK_TABLE,
+  PUZZLES,
   isMissingTableError,
   type GuestbookEntry,
 } from "../lib/guestbook";
@@ -126,13 +126,7 @@ export default async function GuestbookPage() {
           <GuestbookClient
             initialEntries={entries}
             initialSetupPending={setupPending}
-            puzzle={{
-              id: ACTIVE_PUZZLE.id,
-              title: ACTIVE_PUZZLE.title,
-              cipherText: ACTIVE_PUZZLE.cipherText,
-              prompt: ACTIVE_PUZZLE.prompt,
-              hint: ACTIVE_PUZZLE.hint,
-            }}
+            puzzles={[...PUZZLES]}
           />
         </div>
       </main>

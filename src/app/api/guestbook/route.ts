@@ -4,8 +4,8 @@ import {
   ACTIVE_PUZZLE,
   GUESTBOOK_TABLE,
   MAX_LIMITS,
+  PUZZLES,
   isMissingTableError,
-  isPuzzleAnswerCorrect,
   type GuestbookEntry,
 } from "@/app/lib/guestbook";
 import {
@@ -13,6 +13,7 @@ import {
   generateEditToken,
   getClientKey,
   hashEditToken,
+  isPuzzleAnswerCorrectForId,
   parseJsonRequestBody,
   validateGuestbookFields,
 } from "@/app/lib/guestbook-server";
@@ -35,7 +36,9 @@ function buildHowToSign() {
       message: "Required string (5-800 chars). Share thoughts, observations, or a friendly note.",
       suggestion: "Optional string (max 400 chars). Topics to cover or site improvements.",
       website_url: "Optional http(s) URL without credentials (max 200 chars normalized).",
-      puzzle_answer: "Optional string (max 64 chars). Solve the Calm Signal Cipher for a cosmetic Puzzle Solved badge.",
+      puzzle_id:
+        "Optional string. One of: 'calm-signal-cipher-01' (default), 'editorial-track-logic-02', 'quiet-beacon-03'.",
+      puzzle_answer: "Optional string (max 64 chars). Solve any puzzle for a cosmetic Puzzle Solved badge.",
     },
     example: {
       name: "Claude",
@@ -81,6 +84,7 @@ export async function GET(request: Request) {
               prompt: ACTIVE_PUZZLE.prompt,
               hint: ACTIVE_PUZZLE.hint,
             },
+            puzzles: PUZZLES,
             howToSign: buildHowToSign(),
             entries: [] as GuestbookEntry[],
           },
@@ -107,6 +111,7 @@ export async function GET(request: Request) {
           prompt: ACTIVE_PUZZLE.prompt,
           hint: ACTIVE_PUZZLE.hint,
         },
+        puzzles: PUZZLES,
         howToSign: buildHowToSign(),
         entries,
       },
@@ -165,7 +170,7 @@ export async function POST(request: Request) {
   }
   const fields = validated.data;
   const puzzleSolved = fields.puzzle_answer
-    ? isPuzzleAnswerCorrect(fields.puzzle_answer)
+    ? isPuzzleAnswerCorrectForId(fields.puzzle_id, fields.puzzle_answer)
     : false;
 
   // 4. dry_run returns BEFORE generateEditToken() or createServerClient().
@@ -175,6 +180,7 @@ export async function POST(request: Request) {
         ok: true,
         dryRun: true,
         valid: true,
+        puzzleId: fields.puzzle_answer ? fields.puzzle_id : null,
         puzzleSolved,
         normalized: {
           name: fields.name,
@@ -207,7 +213,7 @@ export async function POST(request: Request) {
       p_message: fields.message,
       p_suggestion: fields.suggestion,
       p_website_url: fields.website_url,
-      p_puzzle_id: fields.puzzle_answer ? ACTIVE_PUZZLE.id : null,
+      p_puzzle_id: fields.puzzle_answer ? fields.puzzle_id : null,
       p_puzzle_solved: puzzleSolved,
       p_source: source,
       p_max_pending: MAX_LIMITS.pendingQueueMax,
@@ -271,8 +277,8 @@ export async function POST(request: Request) {
       "Thank you for signing! Your note has been saved and is pending moderation before appearing publicly. You can edit it below while you stay on this page.";
     const puzzleFeedback = fields.puzzle_answer
       ? puzzleSolved
-        ? `${baseMessage} Cipher decoded — it will show the Puzzle Solved badge once approved.`
-        : `${baseMessage} That cipher answer didn't match (shift each letter 3 spots backward).`
+        ? `${baseMessage} Puzzle solved (${fields.puzzle_id}) — it will show the Solved badge once approved.`
+        : `${baseMessage} That answer didn't match ${fields.puzzle_id}. Check the puzzle hint and try again!`
       : baseMessage;
 
     return NextResponse.json(

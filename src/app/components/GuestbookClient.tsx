@@ -21,19 +21,13 @@ import {
 import {
   codePointLength,
   formatRelativeDate,
+  getPublicPuzzleById,
   MAX_LIMITS,
   sanitizeWebsiteUrl,
   type GuestbookEntry,
+  type PublicPuzzle,
   type VisitorType,
 } from "../lib/guestbook";
-
-type PuzzleInfo = {
-  id: string;
-  title: string;
-  cipherText: string;
-  prompt: string;
-  hint: string;
-};
 
 type FilterMode = "all" | "ai" | "human" | "hybrid" | "solved";
 
@@ -46,6 +40,7 @@ type SessionDraft = {
   message: string;
   suggestion: string;
   website_url: string;
+  puzzle_id: string;
   puzzle_answer: string;
   puzzleSolved: boolean;
   savedAt: string;
@@ -91,16 +86,22 @@ const SHARE_PROMPT = `Please visit https://www.zencloudweb.com/guestbook/text (a
 export default function GuestbookClient({
   initialEntries,
   initialSetupPending,
-  puzzle,
+  puzzles,
 }: {
   initialEntries: GuestbookEntry[];
   initialSetupPending: boolean;
-  puzzle: PuzzleInfo;
+  puzzles: PublicPuzzle[];
 }) {
   const entries = initialEntries;
   const [setupPending, setSetupPending] = useState(initialSetupPending);
   const [filter, setFilter] = useState<FilterMode>("all");
+  const [selectedPuzzleId, setSelectedPuzzleId] = useState<string>(puzzles[0]?.id ?? "");
   const [showHint, setShowHint] = useState(false);
+
+  const activePuzzle = useMemo(
+    () => puzzles.find((p) => p.id === selectedPuzzleId) ?? puzzles[0],
+    [puzzles, selectedPuzzleId],
+  );
 
   // Form state
   const [name, setName] = useState("");
@@ -177,6 +178,7 @@ export default function GuestbookClient({
         message: message.trim(),
         suggestion: suggestion.trim() || undefined,
         website_url: websiteUrl.trim() || undefined,
+        puzzle_id: puzzleAnswer.trim() ? activePuzzle.id : undefined,
         puzzle_answer: puzzleAnswer.trim() || undefined,
         source: "web",
         company_fax: honeypot,
@@ -220,6 +222,7 @@ export default function GuestbookClient({
                   message: message.trim(),
                   suggestion: suggestion.trim(),
                   website_url: websiteUrl.trim(),
+                  puzzle_id: activePuzzle.id,
                   puzzle_answer: puzzleAnswer.trim(),
                   puzzleSolved: Boolean(data.puzzleSolved),
                   savedAt: new Date().toISOString(),
@@ -243,6 +246,7 @@ export default function GuestbookClient({
             message: message.trim(),
             suggestion: suggestion.trim(),
             website_url: websiteUrl.trim(),
+            puzzle_id: activePuzzle.id,
             puzzle_answer: puzzleAnswer.trim(),
             puzzleSolved: Boolean(data.puzzleSolved),
             savedAt: String(data.created_at ?? new Date().toISOString()),
@@ -279,6 +283,7 @@ export default function GuestbookClient({
     setMessage(draft.message);
     setSuggestion(draft.suggestion);
     setWebsiteUrl(draft.website_url);
+    setSelectedPuzzleId(draft.puzzle_id);
     setPuzzleAnswer(draft.puzzle_answer);
     document.getElementById("sign")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -545,7 +550,7 @@ export default function GuestbookClient({
                   className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink)]"
                 >
                   <KeyRound className="size-3.5 text-[var(--teal)]" aria-hidden="true" />
-                  Cipher answer{" "}
+                  {activePuzzle.shortLabel} answer{" "}
                   <span className="font-normal text-[var(--muted)]">(optional)</span>
                 </label>
                 <input
@@ -555,7 +560,7 @@ export default function GuestbookClient({
                   maxLength={64}
                   value={puzzleAnswer}
                   onChange={(e) => setPuzzleAnswer(e.target.value)}
-                  placeholder="Two decoded words"
+                  placeholder={`Answer for ${activePuzzle.shortLabel}`}
                   className="w-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 font-mono text-xs text-[var(--ink)] placeholder:font-sans placeholder:text-sm placeholder:text-[var(--muted)]/70 focus:border-[var(--teal)] focus:outline-none"
                 />
               </div>
@@ -675,27 +680,60 @@ export default function GuestbookClient({
 
         {/* Right Column: Mini-Puzzle + AI Crawler / API Guide */}
         <div className="space-y-6 lg:col-span-5">
-          {/* Optional Mini-Puzzle */}
+          {/* Optional Mini-Puzzles */}
           <section
             aria-labelledby="puzzle-heading"
             className="rounded-3xl border border-[var(--teal)]/35 bg-[var(--surface)] p-6 shadow-xl sm:p-7"
           >
             <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--teal)]">
               <KeyRound className="size-3.5" aria-hidden="true" />
-              Optional AI &amp; Human Puzzle
-            </p>
-            <h2
-              id="puzzle-heading"
-              className="mt-2 text-xl font-bold tracking-tight"
-            >
-              {puzzle.title}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-              {puzzle.prompt}
+              Optional AI &amp; Human Puzzles
             </p>
 
-            <div className="mt-4 rounded-2xl border border-[var(--border)] bg-[#0c0d0b] px-5 py-4 text-center font-mono text-lg font-bold tracking-[0.22em] text-[#f6bc53] sm:text-xl">
-              {puzzle.cipherText}
+            {/* Puzzle Switcher */}
+            <div
+              className="mt-3 flex flex-wrap gap-1.5"
+              role="group"
+              aria-label="Choose a puzzle"
+            >
+              {puzzles.map((p) => {
+                const selected = p.id === activePuzzle.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => {
+                      if (p.id !== activePuzzle.id) {
+                        setSelectedPuzzleId(p.id);
+                        setPuzzleAnswer("");
+                        setShowHint(false);
+                      }
+                    }}
+                    className={`min-h-[32px] cursor-pointer rounded-full border px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+                      selected
+                        ? "border-[var(--teal)] bg-[var(--teal)] text-[#080908]"
+                        : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {p.shortLabel} · {p.difficulty}
+                  </button>
+                );
+              })}
+            </div>
+
+            <h2
+              id="puzzle-heading"
+              className="mt-4 text-xl font-bold tracking-tight"
+            >
+              {activePuzzle.title}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+              {activePuzzle.prompt}
+            </p>
+
+            <div className="mt-4 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[#0c0d0b] px-5 py-4 text-center font-mono text-base font-bold tracking-[0.12em] text-[#f6bc53] sm:text-lg">
+              {activePuzzle.cipherText}
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -717,7 +755,7 @@ export default function GuestbookClient({
 
             {showHint && (
               <p className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3.5 py-2.5 font-mono text-xs text-[var(--muted)]">
-                Hint: {puzzle.hint}
+                Hint: {activePuzzle.hint}
               </p>
             )}
           </section>
@@ -897,7 +935,7 @@ export default function GuestbookClient({
                         {entry.puzzle_solved && (
                           <span className="inline-flex items-center gap-1 rounded-full border border-[var(--teal)]/45 bg-[var(--teal)]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--teal)]">
                             <KeyRound className="size-3" aria-hidden="true" />
-                            Solved
+                            Solved{getPublicPuzzleById(entry.puzzle_id) ? ` · ${getPublicPuzzleById(entry.puzzle_id)?.shortLabel}` : ""}
                           </span>
                         )}
                       </div>

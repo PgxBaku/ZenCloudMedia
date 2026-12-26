@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@/app/lib/supabase-server";
 import {
-  ACTIVE_PUZZLE,
   GUESTBOOK_TABLE,
   MAX_LIMITS,
-  isPuzzleAnswerCorrect,
   isValidUuid,
 } from "@/app/lib/guestbook";
 import {
   checkGuestbookRateLimit,
   getClientKey,
+  isPuzzleAnswerCorrectForId,
   parseJsonRequestBody,
   validateGuestbookFields,
   verifyEditToken,
@@ -71,7 +70,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
   const fields = validated.data;
   const puzzleSolved = fields.puzzle_answer
-    ? isPuzzleAnswerCorrect(fields.puzzle_answer)
+    ? isPuzzleAnswerCorrectForId(fields.puzzle_id, fields.puzzle_answer)
     : false;
 
   try {
@@ -131,7 +130,7 @@ export async function PATCH(request: Request, context: RouteContext) {
         message: fields.message,
         suggestion: fields.suggestion,
         website_url: fields.website_url,
-        puzzle_id: fields.puzzle_answer ? ACTIVE_PUZZLE.id : null,
+        puzzle_id: fields.puzzle_answer ? fields.puzzle_id : null,
         puzzle_solved: puzzleSolved,
         updated_at: new Date().toISOString(),
         revision: currentRevision + 1,
@@ -172,8 +171,8 @@ export async function PATCH(request: Request, context: RouteContext) {
         puzzleSolved,
         message: fields.puzzle_answer
           ? puzzleSolved
-            ? "Draft updated! Cipher decoded — it will show the Puzzle Solved badge once approved."
-            : "Draft updated! That cipher answer didn't match (shift each letter 3 spots backward)."
+            ? `Draft updated! Puzzle solved (${fields.puzzle_id}) — it will show the Solved badge once approved.`
+            : `Draft updated! That answer didn't match ${fields.puzzle_id}. Check the puzzle hint and try again.`
           : "Draft updated! It remains pending moderation until reviewed.",
       },
       { status: 200 },

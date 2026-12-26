@@ -1,11 +1,30 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import {
+  ACTIVE_PUZZLE,
   codePointLength,
+  getPublicPuzzleById,
   MAX_LIMITS,
+  normalizePuzzleAnswer,
   sanitizeWebsiteUrl,
   type VisitorType,
 } from "./guestbook";
+
+// Server-only puzzle solutions (never imported by client components).
+const PUZZLE_ANSWERS: Record<string, string> = {
+  "calm-signal-cipher-01": "SOURCES FIRST",
+  "editorial-track-logic-02": "WEASSA",
+  "quiet-beacon-03": "VERIFY CALM",
+};
+
+export function isPuzzleAnswerCorrectForId(
+  puzzleId: string,
+  rawAnswer: unknown,
+): boolean {
+  const expected = PUZZLE_ANSWERS[puzzleId];
+  if (!expected) return false;
+  return normalizePuzzleAnswer(rawAnswer) === expected;
+}
 
 // ── Signed Expiring Admin Session for /admin/guestbook ────────────────────
 
@@ -265,6 +284,7 @@ export type ValidatedGuestbookPayload = {
   message: string;
   suggestion: string | null;
   website_url: string | null;
+  puzzle_id: string;
   puzzle_answer: string;
 };
 
@@ -315,6 +335,20 @@ export function validateGuestbookFields(
   );
   if (puzzleParsed.error) return { error: puzzleParsed.error };
 
+  const puzzleIdParsed = parseOptionalText(
+    body.puzzle_id,
+    "puzzle_id",
+    MAX_LIMITS.puzzleIdMax,
+  );
+  if (puzzleIdParsed.error) return { error: puzzleIdParsed.error };
+
+  const resolvedPuzzleId = puzzleIdParsed.value ?? ACTIVE_PUZZLE.id;
+  if (!getPublicPuzzleById(resolvedPuzzleId)) {
+    return {
+      error: "Unknown puzzle_id. Fetch GET /api/guestbook for valid puzzle IDs.",
+    };
+  }
+
   const rawType =
     typeof body.visitor_type === "string"
       ? body.visitor_type.trim().toLowerCase()
@@ -349,6 +383,7 @@ export function validateGuestbookFields(
       message,
       suggestion: suggestionParsed.value,
       website_url: websiteUrl,
+      puzzle_id: resolvedPuzzleId,
       puzzle_answer: puzzleParsed.value ?? "",
     },
   };

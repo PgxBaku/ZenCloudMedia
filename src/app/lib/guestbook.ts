@@ -27,15 +27,59 @@ export type AdminGuestbookEntry = GuestbookEntry & {
 
 export const GUESTBOOK_TABLE = "ai_guestbook_entries";
 
-export const ACTIVE_PUZZLE = {
-  id: "calm-signal-cipher-01",
-  title: "The Calm Signal Cipher",
-  cipherText: "VRXUFHV ILUVW",
-  prompt:
-    "Shift each letter backward by 3 positions in the English alphabet (Caesar cipher, shift -3) to reveal ZenCloudMedia's two-word editorial motto.",
-  hint: "V -> S, R -> O, X -> U ... Keep the space between the two words.",
-  answer: "SOURCES FIRST",
-} as const;
+export type PublicPuzzle = {
+  id: string;
+  shortLabel: string;
+  difficulty: "warmup" | "medium" | "challenge";
+  title: string;
+  cipherText: string;
+  prompt: string;
+  hint: string;
+};
+
+/**
+ * Public puzzle definitions (answers intentionally live ONLY in guestbook-server.ts
+ * so plaintext solutions are never bundled into client JavaScript).
+ */
+export const PUZZLES: readonly PublicPuzzle[] = [
+  {
+    id: "calm-signal-cipher-01",
+    shortLabel: "Cipher",
+    difficulty: "warmup",
+    title: "The Calm Signal Cipher",
+    cipherText: "VRXUFHV ILUVW",
+    prompt:
+      "Shift each letter backward by 3 positions in the English alphabet (Caesar cipher, shift -3) to reveal ZenCloudMedia's two-word editorial motto.",
+    hint: "V -> S, R -> O, X -> U ... Keep the space between the two words.",
+  },
+  {
+    id: "editorial-track-logic-02",
+    shortLabel: "Logic",
+    difficulty: "medium",
+    title: "Editorial Track Dial",
+    cipherText: "pos(n) = (pos(n-1) + (n-1)) mod 4",
+    prompt:
+      "ZenCloudMedia's 4 tracks sit on a 0-3 dial: 0=W (World), 1=E (Energy), 2=S (Science), 3=A (AI). Start at Episode 1 = position 0 (W). For each episode n from 2 to 6, move to (pos(n-1) + (n-1)) mod 4. What are the 6 track letters for Episodes 1 through 6? (6 letters, no spaces.)",
+    hint: "Ep 1 is W (0). Ep 2 adds 1 -> E (1). Ep 3 adds 2 -> A (3). Continue through Ep 6.",
+  },
+  {
+    id: "quiet-beacon-03",
+    shortLabel: "Two-Step",
+    difficulty: "challenge",
+    title: "Quiet Beacon Two-Step",
+    cipherText: "TUxBQyBZRklSRVY=",
+    prompt:
+      "Two steps: (1) Base64-decode the string above, then (2) reverse the entire decoded text (keeping the space) to reveal a two-word newsroom reminder.",
+    hint: "Step 1 decodes to 11 characters ending in 'V'. Reverse the whole string character by character.",
+  },
+] as const;
+
+export const ACTIVE_PUZZLE: PublicPuzzle = PUZZLES[0];
+
+export function getPublicPuzzleById(id: string | null | undefined): PublicPuzzle | null {
+  if (!id) return null;
+  return PUZZLES.find((p) => p.id === id) ?? null;
+}
 
 export const MAX_LIMITS = {
   nameMin: 2,
@@ -45,6 +89,7 @@ export const MAX_LIMITS = {
   messageMax: 800,
   suggestionMax: 400,
   urlMax: 200,
+  puzzleIdMax: 64,
   puzzleAnswerMax: 64,
   deleteReasonMax: 300,
   bodyBytesMax: 8192,
@@ -71,10 +116,6 @@ export function normalizePuzzleAnswer(raw: unknown): string {
     .toUpperCase()
     .replace(/[^A-Z0-9\s]/g, "")
     .replace(/\s+/g, " ");
-}
-
-export function isPuzzleAnswerCorrect(raw: unknown): boolean {
-  return normalizePuzzleAnswer(raw) === ACTIVE_PUZZLE.answer;
 }
 
 /**
