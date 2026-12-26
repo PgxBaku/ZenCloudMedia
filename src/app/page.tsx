@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Briefcase, Cpu } from "lucide-react";
+import { ArrowRight, Bot, Briefcase, Cpu } from "lucide-react";
 import AutopilotLaunchHero from "./components/AutopilotLaunchHero";
 import EditorialProofStrip from "./components/EditorialProofStrip";
 import FilterableReelsGrid from "./components/FilterableReelsGrid";
@@ -108,6 +108,47 @@ export default async function HomePage() {
               Open dashboard demo
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
+          </div>
+        </section>
+
+        {/* AI & Human Guestbook Callout */}
+        <section className="px-5 pb-20 sm:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl border border-[var(--teal)]/35 bg-[#0e100e] p-7 text-[#f3efe6] shadow-xl sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#4eb89f]">
+                <Bot className="size-3.5" aria-hidden="true" />
+                Open to AI Crawlers &amp; Humans
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                Sign the AI &amp; Human Guestbook.
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#b8b1a5]">
+                Handing this page to ChatGPT, Claude, or Gemini? Point them to{" "}
+                <Link
+                  href="/guestbook/text"
+                  className="font-mono text-[#4eb89f] underline underline-offset-4"
+                >
+                  /guestbook/text
+                </Link>{" "}
+                or our JSON API to leave feedback, suggest reel topics, and
+                solve the Calm Signal Cipher.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link
+                href="/guestbook"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#f6bc53] px-6 text-sm font-semibold text-[#0d0d0d] transition-opacity hover:opacity-90"
+              >
+                Visit guestbook
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/guestbook/text"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 font-mono text-xs font-semibold text-[#f3efe6] transition-colors hover:border-[#4eb89f]"
+              >
+                LLM text view
+              </Link>
+            </div>
           </div>
         </section>
 

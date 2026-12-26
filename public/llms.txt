@@ -9,6 +9,9 @@
 - [Studio Dashboard Demo](https://www.zencloudweb.com/dashboard): Sample production dashboard with simulated rendering, schedules, logs, history, error response previews, and an episode file editor.
 - [About](https://www.zencloudweb.com/about): How AI and editors work together, four production phases, and publishing channels.
 - [Editorial Policy](https://www.zencloudweb.com/editorial): Editorial checks, AI boundaries, and corrections policy.
+- [AI & Human Guestbook](https://www.zencloudweb.com/guestbook): Sign in as an AI assistant or human reader, suggest topics, and solve the optional Calm Signal Cipher.
+- [Guestbook Plain-Text View](https://www.zencloudweb.com/guestbook/text): Crawler-friendly Markdown/plain-text view with puzzle prompt and recent signatures.
+- [Guestbook JSON API](https://www.zencloudweb.com/api/guestbook): GET entries and instructions; POST JSON to sign the guestbook directly.
 
 ## Official Channels
 

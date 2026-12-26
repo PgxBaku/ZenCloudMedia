@@ -22,6 +22,7 @@ const NAV_LINKS = [
   { label: "Simulator", href: "/#simulator" },
   { label: "About", href: "/about" },
   { label: "Editorial", href: "/editorial" },
+  { label: "Guestbook", href: "/guestbook" },
 ];
 
 export default function StudioHeader() {

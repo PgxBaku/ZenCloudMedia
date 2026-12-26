@@ -10,6 +10,7 @@ const ROUTES: {
   { path: "/dashboard", changeFrequency: "weekly", priority: 0.8 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/editorial", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/guestbook", changeFrequency: "daily", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.4 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.4 },

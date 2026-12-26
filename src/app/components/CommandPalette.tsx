@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  Bot,
   Compass,
   FileText,
   Film,
@@ -55,6 +56,7 @@ export default function CommandPalette({
       { id: "dashboard", label: "Dashboard — Studio demo", group: "Pages", href: "/dashboard", Icon: ArrowRight },
       { id: "about", label: "About — How we make videos", group: "Pages", href: "/about", Icon: Compass },
       { id: "editorial", label: "Editorial Policy — Source checks", group: "Pages", href: "/editorial", Icon: FileText },
+      { id: "guestbook", label: "AI & Human Guestbook", group: "Pages", href: "/guestbook", Icon: Bot },
       { id: "sim", label: "Jump to Eight-Stage Demo", group: "Pages", href: "/#simulator", Icon: ArrowRight },
       {
         id: "theme",

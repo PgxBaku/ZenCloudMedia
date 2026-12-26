@@ -48,6 +48,9 @@ export default function StudioFooter() {
             <Link href="/editorial" className="inline-flex min-h-[36px] items-center text-[var(--muted)] hover:text-[var(--ink)]">
               Editorial Policy
             </Link>
+            <Link href="/guestbook" className="inline-flex min-h-[36px] items-center text-[var(--muted)] hover:text-[var(--ink)]">
+              AI Guestbook
+            </Link>
             <Link href="/privacy" className="inline-flex min-h-[36px] items-center text-[var(--muted)] hover:text-[var(--ink)]">
               Privacy Policy
             </Link>
